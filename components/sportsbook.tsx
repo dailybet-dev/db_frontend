@@ -200,7 +200,7 @@ export default function Sportsbook() {
       <nav aria-label="Main navigation" className="flex h-12 items-center gap-1 overflow-x-auto border-t border-white/10 bg-[#091f50] px-3 text-xs font-bold sm:gap-2 sm:px-6">
         <button aria-label="Home" title="Home" onClick={()=>{setPageMode('home');setAuthMode(null);setSport('Football');setFilter('all');setSelectedLeague('');setSelectedCountry('')}} className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl text-white transition hover:bg-white/10"><Home size={18}/></button>
         {[
-          {label:'Sports',icon:<Trophy size={15}/>,count:'24',click:()=>chooseSport('Football')},
+          {label:'Football',icon:<Trophy size={15}/>,count:'24',click:()=>chooseSport('Football')},
           {label:'Live',icon:<Activity size={15}/>,count:'8',click:()=>{setPageMode('football');setSport('All');setSelectedLeague('');setSelectedCountry('');setFilter('live');setMobileMenu(false)}},
           {label:'Casino',icon:<Dices size={15}/>,count:'12',click:()=>setNotice('Casino games will be available when an approved casino provider is connected.')},
           {label:'Virtuals',icon:<Gamepad2 size={15}/>,count:'6',click:()=>setNotice('Virtual games will be available when an approved virtual sports provider is connected.')},
@@ -269,7 +269,7 @@ export default function Sportsbook() {
             {authMode==='join'&&<p className="text-center text-[10px] text-slate-500">By creating an account you accept the <u>Terms and Conditions</u>.</p>}
           </form>
         </section> : <>
-        {pageMode==='home' ? <div className="space-y-4 pb-4">
+        {pageMode==='home' ? <div className="dailybet-home space-y-4 pb-4">
           <section className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#071b49] via-[#103d83] to-[#1769e0] px-5 py-6 text-white shadow-lg sm:px-7 sm:py-8">
             <div className="absolute -right-12 -top-20 -z-10 h-64 w-64 rounded-full border-[34px] border-white/[.07]"/>
             <div className="absolute bottom-[-90px] right-[22%] -z-10 h-48 w-48 rounded-full bg-cyan-300/10 blur-2xl"/>
