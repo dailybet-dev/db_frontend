@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, ArrowDown, Award, ChevronDown, CircleHelp, Globe, Clock3, Dices, Flame, Gamepad2, Home, Menu, Search, ShieldCheck, Smartphone, Share2, Sparkles, Ticket, Trophy, Wallet, X, Zap } from 'lucide-react';
+import { Activity, ArrowDown, Award, ChevronDown, CircleHelp, Globe, Clock3, Dices, Flame, Gamepad2, Home, Menu, Search, ShieldCheck, Smartphone, Share2, Sparkles, MessageCircle, Link2, Facebook, Copy, Check, Ticket, Trophy, Wallet, X, Zap } from 'lucide-react';
 
 type Sport = 'Football' | 'Basketball' | 'eFootball' | 'Tennis';
 type Match = { id: string; sport: Sport; league: string; region: string; start: string; live: boolean; home: string; away: string; odds: [string, string, string] };
@@ -54,6 +54,8 @@ export default function Sportsbook() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [bookingCode, setBookingCode] = useState('');
   const [authMode, setAuthMode] = useState<'login'|'join'|null>(null);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [bookingCodeCopied, setBookingCodeCopied] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   const slipBookingCode = useMemo(() => {
@@ -78,22 +80,19 @@ export default function Sportsbook() {
     };
   }, []);
 
-  async function shareSlipBookingCode() {
+  function shareSlipBookingCode() {
     if (!slipBookingCode) return;
-    const shareText = `DailyBet booking code: ${slipBookingCode}\n${picks.map(p => `${p.home} vs ${p.away} — ${p.selection} @ ${p.price.toFixed(2)}`).join('\n')}`;
+    setBookingCodeCopied(false);
+    setShareModalOpen(true);
+  }
+
+  async function copyBookingCode() {
+    if (!slipBookingCode) return;
     try {
-      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-        await navigator.share({ title: 'DailyBet betslip', text: shareText });
-      } else if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareText);
-        setNotice('Booking code and selections copied to clipboard.');
-      } else {
-        setNotice(shareText);
-      }
-    } catch (error) {
-      if (!(error instanceof Error && error.name === 'AbortError')) {
-        setNotice('Could not open sharing. Booking code: ' + slipBookingCode);
-      }
+      await navigator.clipboard.writeText(slipBookingCode);
+      setBookingCodeCopied(true);
+    } catch {
+      setNotice('Unable to copy the booking code on this device.');
     }
   }
 
@@ -254,6 +253,28 @@ export default function Sportsbook() {
 
     {showBackToTop && <button onClick={()=>{mainRef.current?.scrollTo({top:0,behavior:"smooth"});window.scrollTo({top:0,behavior:"smooth"});}} className="fixed bottom-24 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#173a78] bg-[#071b49] px-4 py-3 text-xs font-extrabold text-white shadow-[0_8px_24px_rgba(7,27,73,.3)] transition hover:border-[#2d7df0] hover:bg-[#103e8d] lg:bottom-6" aria-label="Back to top"><ArrowDown size={14} className="rotate-180"/>Back to top</button>}
     {slipOpen&&<div className="fixed inset-0 z-50 flex items-end justify-center bg-[#071b49]/55 sm:items-center lg:hidden" onClick={e=>{if(e.target===e.currentTarget)setSlipOpen(false)}}><div className="max-h-[88vh] w-full overflow-y-auto rounded-t-2xl bg-white p-3 pb-[max(16px,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-md sm:rounded-2xl">{slip}</div></div>}
+    {shareModalOpen&&<div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/65 px-4 py-6" onClick={e=>{if(e.target===e.currentTarget)setShareModalOpen(false)}}>
+      <section role="dialog" aria-modal="true" aria-labelledby="share-betslip-title" className="relative w-full max-w-[420px] rounded-2xl border border-white/10 bg-[#242a2d] px-5 pb-6 pt-4 text-white shadow-2xl">
+        <div className="flex items-center justify-between">
+          <h2 id="share-betslip-title" className="text-base font-extrabold">Share Your Betslip</h2>
+          <button onClick={()=>setShareModalOpen(false)} aria-label="Close share dialog" className="grid h-8 w-8 place-items-center rounded-full bg-[#30383b] text-white/75 hover:bg-[#3b4448]"><X size={19}/></button>
+        </div>
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <a href={`https://wa.me/?text=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on WhatsApp" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-white transition hover:bg-white/10"><MessageCircle size={23}/></a>
+          <button onClick={copyBookingCode} aria-label="Copy booking code" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-white transition hover:bg-white/10"><Link2 size={22}/></button>
+          <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on X" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-[25px] leading-none text-white transition hover:bg-white/10">𝕏</a>
+          <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://dailybet.ug')}&quote=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on Facebook" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-white transition hover:bg-white/10"><Facebook size={22}/></a>
+        </div>
+        <div className="mt-4 text-center">
+          <p className="text-xs font-extrabold">Booking Code:</p>
+          <button onClick={copyBookingCode} className="mt-2 inline-flex items-center gap-2 text-sm font-extrabold underline decoration-white/70 underline-offset-2">
+            {bookingCodeCopied?<Check size={19}/>:<Copy size={19}/>}
+            <span>{slipBookingCode}</span>
+          </button>
+          {bookingCodeCopied&&<p className="mt-1 text-[10px] font-semibold text-[#9bd900]">Copied!</p>}
+        </div>
+      </section>
+    </div>}
     {authMode&&<div className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/65 px-3 py-6 sm:items-center"><section role="dialog" aria-modal="true" aria-labelledby="auth-title" className="my-auto w-full max-w-[560px] overflow-hidden rounded-2xl border border-white/10 bg-[#242a2d] text-white shadow-2xl">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3"><div className="flex gap-2"><button onClick={()=>setAuthMode('login')} className={'rounded-full px-4 py-2 text-xs font-bold '+(authMode==='login'?'bg-[#454d50]':'text-white/65')}>Log In</button><button onClick={()=>setAuthMode('join')} className={'rounded-full px-4 py-2 text-xs font-bold '+(authMode==='join'?'bg-[#454d50]':'text-white/65')}>Join Now</button></div><button onClick={()=>setAuthMode(null)} aria-label="Close" className="rounded p-1 text-white/65"><X size={19}/></button></div>
       <form onSubmit={e=>{e.preventDefault();setAuthMode(null);setNotice(authMode==='login'?'Login service is not connected yet.':'Registration service is not connected yet.')}} className="space-y-3 p-4">
