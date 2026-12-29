@@ -15,3 +15,18 @@
 @keyframes dailybet-loader-progress{0%{left:-35%}100%{left:100%}}
 @keyframes dailybet-loader-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.dailybet-loader__content{animation:none}.dailybet-loader__ball{animation-duration:3s}}
+
+/* User-selectable dark appearance */
+html.dailybet-dark,html.dailybet-dark body{background:#121719!important;color:#e8edf0!important;color-scheme:dark}
+html.dailybet-dark .bg-white{background-color:#202629!important}
+html.dailybet-dark .bg-slate-50{background-color:#252d30!important}
+html.dailybet-dark .bg-slate-100{background-color:#30393d!important}
+html.dailybet-dark .text-slate-800,html.dailybet-dark .text-slate-700,html.dailybet-dark .text-slate-600{color:#e0e7eb!important}
+html.dailybet-dark .text-slate-500,html.dailybet-dark .text-slate-400{color:#aab6bd!important}
+html.dailybet-dark .border-slate-100,html.dailybet-dark .border-slate-200,html.dailybet-dark .border-slate-200\/80{border-color:#3a454a!important}
+html.dailybet-dark .shadow-sm,html.dailybet-dark .shadow-md{box-shadow:0 8px 28px rgba(0,0,0,.22)!important}
+html.dailybet-dark input,html.dailybet-dark select{color:#edf2f4}
+html.dailybet-dark input::placeholder{color:#9aa8af}
+html.dailybet-dark .bg-blue-50{background-color:#172f50!important}
+html.dailybet-dark .text-blue-700,html.dailybet-dark .text-blue-800{color:#9ac4ff!important}
+html.dailybet-dark .border-blue-100{border-color:#294c75!important}
