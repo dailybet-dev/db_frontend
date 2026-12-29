@@ -40,8 +40,11 @@ function Brand() {
 }
 
 export default function Sportsbook() {
-  const [pageMode, setPageMode] = useState<'home'|'football'|'casino'>('home');
+  const [pageMode, setPageMode] = useState<'home'|'football'|'casino'|'virtuals'>('home');
   const [casinoCategory, setCasinoCategory] = useState('All games');
+  const [virtualTab, setVirtualTab] = useState<'upcoming'|'live'|'results'>('upcoming');
+  const [virtualMarket, setVirtualMarket] = useState('1X2');
+  const [virtualLeague, setVirtualLeague] = useState('All Leagues');
   const [homeTab, setHomeTab] = useState<'featured'|'upcoming'|'live'|'outrights'>('featured');
   const [showEarlyPayout, setShowEarlyPayout] = useState(false);
   const [sport, setSport] = useState<string>('Football');
@@ -208,7 +211,7 @@ export default function Sportsbook() {
           {label:'Football',icon:<Trophy size={15}/>,count:'24',click:()=>chooseSport('Football')},
           {label:'Live',icon:<Activity size={15}/>,count:'8',click:()=>{setAuthMode(null);setPageMode('football');setSport('All');setSelectedLeague('');setSelectedCountry('');setFilter('live');setMobileMenu(false)}},
           {label:'Casino',icon:<Dices size={15}/>,count:'',click:()=>{setAuthMode(null);setPageMode('casino');setMobileMenu(false)}},
-          {label:'Virtuals',icon:<Gamepad2 size={15}/>,count:'6',click:()=>setNotice('Virtual games will be available when an approved virtual sports provider is connected.')},
+          {label:'Virtuals',icon:<Gamepad2 size={15}/>,count:'',click:()=>{setAuthMode(null);setPageMode('virtuals');setVirtualTab('upcoming');setMobileMenu(false)}},
           {label:'Popular',icon:<Flame size={15}/>,count:'10',click:()=>{chooseSport('Football');setFilter('all')}},
           {label:'Outrights',icon:<Award size={15}/>,count:'4',click:()=>setNotice('Outright markets will appear when a live sportsbook feed is integrated.')}
         ].map(item=><button key={item.label} onClick={item.click} className="flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-blue-50 transition hover:bg-white/10 sm:px-3"><span className="text-blue-200">{item.icon}</span><span>{item.label}</span>{item.count&&<span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-extrabold leading-none text-blue-100">{item.count}</span>}</button>)}
@@ -274,7 +277,49 @@ export default function Sportsbook() {
             {authMode==='join'&&<p className="text-center text-[10px] text-slate-500">By creating an account you accept the <u>Terms and Conditions</u>.</p>}
           </form>
         </section> : <>
-        {pageMode==='casino' ? <div className="dailybet-casino space-y-4 pb-5">
+        {pageMode==='virtuals' ? <div className="dailybet-virtuals space-y-3 pb-5">
+          <section className="virtuals-heading overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="virtuals-heading__top flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
+              <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-600 text-white shadow-md"><Gamepad2 size={22}/></span><div><p className="text-[9px] font-black tracking-[2px] text-blue-600">DAILYBET VIRTUAL SPORTS</p><h1 className="text-xl font-black text-slate-900 sm:text-2xl">Virtuals</h1><p className="mt-0.5 text-[10px] text-slate-500">Fast-paced simulated sports. New rounds throughout the day.</p></div></div>
+              <div className="flex items-center gap-2 rounded-lg border border-blue-100 bg-blue-50 px-3 py-2"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"/><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"/></span><div><p className="text-[9px] font-black tracking-wide text-blue-900">NEXT MATCHDAY</p><p className="text-[11px] font-extrabold text-blue-700">Round schedule loading</p></div></div>
+            </div>
+            <div className="virtuals-statusbar grid grid-cols-3 border-t border-slate-200">
+              <button onClick={()=>setVirtualTab('upcoming')} className={'px-2 py-3 text-center transition '+(virtualTab==='upcoming'?'virtuals-statusbar__active':'')}><span className="block text-[9px] font-black tracking-wider">UPCOMING</span><span className="mt-1 block text-[11px] font-bold opacity-75">Next rounds</span></button>
+              <button onClick={()=>setVirtualTab('live')} className={'px-2 py-3 text-center transition '+(virtualTab==='live'?'virtuals-statusbar__active':'')}><span className="inline-flex items-center justify-center gap-1.5 text-[9px] font-black tracking-wider"><span className="h-1.5 w-1.5 rounded-full bg-rose-500"/> LIVE</span><span className="mt-1 block text-[11px] font-bold opacity-75">In progress</span></button>
+              <button onClick={()=>setVirtualTab('results')} className={'px-2 py-3 text-center transition '+(virtualTab==='results'?'virtuals-statusbar__active':'')}><span className="block text-[9px] font-black tracking-wider">RESULTS</span><span className="mt-1 block text-[11px] font-bold opacity-75">Past rounds</span></button>
+            </div>
+          </section>
+
+          <section className="virtuals-markets flex gap-1.5 overflow-x-auto rounded-xl border border-slate-200 bg-white p-2 shadow-sm [scrollbar-width:none]">
+            {['1X2','O/U','BTTS','DC','HT/FT'].map(m=><button key={m} onClick={()=>setVirtualMarket(m)} className={'min-w-[66px] flex-1 rounded-lg px-3 py-2.5 text-[10px] font-black transition '+(virtualMarket===m?'bg-[#1769e0] text-white shadow-sm':'text-slate-600 hover:bg-slate-100')}>{m}</button>)}
+          </section>
+
+          <section className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <div className="mb-3 flex items-center justify-between gap-2"><div><h2 className="text-sm font-black text-slate-900">Virtual football leagues</h2><p className="mt-0.5 text-[10px] text-slate-500">Choose a competition to view its fixtures</p></div><span className="rounded-full bg-blue-50 px-2.5 py-1 text-[9px] font-black text-blue-700">7 LEAGUES</span></div>
+            <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+              {['All Leagues','English League','Spanish League','Italian League','German League','French League','Dutch League','Portuguese League'].map((league,i)=><button key={league} onClick={()=>setVirtualLeague(league)} className={'flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2.5 text-[10px] font-extrabold transition '+(virtualLeague===league?'border-blue-600 bg-blue-600 text-white':'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50')}><span>{['🌐','🏴','🇪🇸','🇮🇹','🇩🇪','🇫🇷','🇳🇱','🇵🇹'][i]}</span>{league}</button>)}
+            </div>
+          </section>
+
+          <section className="virtuals-round rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-3 py-3 sm:px-4"><div><p className="text-[9px] font-black tracking-[1.7px] text-blue-600">{virtualTab==='upcoming'?'UPCOMING VIRTUAL FIXTURES':virtualTab==='live'?'LIVE VIRTUAL FIXTURES':'RECENT VIRTUAL RESULTS'}</p><h2 className="mt-0.5 text-sm font-black text-slate-900">{virtualLeague==='All Leagues'?'All Leagues':virtualLeague}</h2></div><div className="flex items-center gap-2"><span className="rounded-md bg-slate-100 px-2 py-1.5 text-[9px] font-bold text-slate-500">ROUND DATA</span><span className="text-[10px] font-extrabold text-slate-500">API PENDING</span></div></div>
+            <div className="virtuals-round__sub flex items-center justify-between gap-2 px-3 py-2.5 sm:px-4"><span className="text-[10px] font-black text-slate-700">{virtualTab==='upcoming'?'NEXT MATCHDAY':virtualTab==='live'?'CURRENT MATCHDAY':'PREVIOUS MATCHDAYS'}</span><span className="text-[9px] font-semibold text-slate-500">{virtualTab==='upcoming'?'Fixtures will appear when the next round is published':virtualTab==='live'?'Live scores will update from the provider':'Final scores will be listed here'}</span></div>
+            <div className="divide-y divide-slate-100">
+              {(virtualLeague==='All Leagues'?['English League','Spanish League','Italian League','German League','French League','Dutch League','Portuguese League']:[virtualLeague]).map((league,i)=><div key={league} className="virtuals-league-group">
+                <div className="flex items-center gap-2 bg-slate-50 px-3 py-2.5 sm:px-4"><span className="text-sm">{['🏴','🇪🇸','🇮🇹','🇩🇪','🇫🇷','🇳🇱','🇵🇹'][['English League','Spanish League','Italian League','German League','French League','Dutch League','Portuguese League'].indexOf(league)]}</span><span className="text-[10px] font-black text-slate-800">{league}</span><span className="ml-auto text-[9px] font-semibold text-slate-400">Fixtures loading</span></div>
+                <div className="grid grid-cols-1 gap-2 p-3 sm:grid-cols-2 sm:p-4">
+                  {[0,1].map(n=><article key={n} className="virtuals-fixture-placeholder rounded-lg border border-dashed border-slate-300 bg-slate-50/70 p-3">
+                    <div className="flex items-center justify-between"><span className="rounded-full bg-white px-2 py-1 text-[8px] font-black tracking-wide text-slate-500">{virtualTab==='live'?'LIVE FEED PENDING':virtualTab==='results'?'RESULT PENDING':'UPCOMING ROUND'}</span><span className="text-[9px] font-bold text-slate-400">— : —</span></div>
+                    <div className="my-3 flex items-center justify-center gap-3"><span className="min-w-0 flex-1 text-right text-[11px] font-extrabold text-slate-600">Home team</span><span className="rounded-md bg-white px-2 py-1 text-[9px] font-black text-slate-400">VS</span><span className="min-w-0 flex-1 text-[11px] font-extrabold text-slate-600">Away team</span></div>
+                    <div className="grid grid-cols-3 gap-1.5">{(virtualMarket==='1X2'?['1','X','2']:virtualMarket==='O/U'?['OVER','UNDER','2.5']:virtualMarket==='BTTS'?['YES','NO','BTTS']:virtualMarket==='DC'?['1X','12','X2']:['1/1','X/1','2/2']).map(k=><div key={k} className="rounded-md border border-slate-200 bg-white px-1.5 py-2 text-center"><span className="block text-[8px] font-black text-slate-500">{k}</span><span className="mt-0.5 block text-[10px] font-extrabold text-slate-300">—</span></div>)}</div>
+                  </article>)}
+                </div>
+              </div>)}
+            </div>
+            <div className="border-t border-slate-200 px-3 py-3 text-center text-[10px] font-semibold text-slate-400">Virtual fixtures, round countdowns, scores and odds will populate from the sportsbook API.</div>
+          </section>
+          <div className="flex items-start gap-2 rounded-lg border border-blue-100 bg-blue-50/70 p-3 text-[10px] leading-4 text-slate-500"><ShieldCheck size={15} className="mt-0.5 shrink-0 text-blue-600"/><p><b className="text-slate-700">Virtual sports preview.</b> League navigation, markets, matchday tabs and fixture layouts are in place. Teams, schedules, live status, results and prices are intentionally empty until the virtual sportsbook feed is connected. 18+ only. Play responsibly.</p></div>
+        </div> : pageMode==='casino' ? <div className="dailybet-casino space-y-4 pb-5">
           <section className="casino-hero relative isolate min-h-[250px] overflow-hidden rounded-2xl px-5 py-7 text-white shadow-xl sm:min-h-[290px] sm:px-8 sm:py-9">
             <div className="casino-hero__orb casino-hero__orb--one"/>
             <div className="casino-hero__orb casino-hero__orb--two"/>
