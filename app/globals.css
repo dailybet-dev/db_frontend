@@ -134,3 +134,40 @@ html.dailybet-dark aside button [class*="bg-white"] {
 html.dailybet-dark aside button [class*="bg-slate-100"] {
   background-color:#354146!important;
 }
+
+
+/* Casino lobby hero, category rail and provider-ready game tiles. */
+.casino-hero{background:radial-gradient(ellipse at 78% 45%,rgba(255,194,77,.26),transparent 32%),linear-gradient(118deg,#171039 0%,#38205f 48%,#1266a5 100%)}
+.casino-hero__orb{position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.14);border-radius:9999px;pointer-events:none}
+.casino-hero__orb--one{width:390px;height:390px;right:-55px;top:-155px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02)}
+.casino-hero__orb--two{width:230px;height:230px;right:19%;bottom:-170px;background:rgba(255,191,66,.12);filter:blur(2px)}
+.casino-hero__spark{position:absolute;color:#ffd77a;text-shadow:0 0 24px rgba(255,205,93,.8);pointer-events:none}
+.casino-hero__spark--one{right:34%;top:18%;font-size:30px}
+.casino-hero__spark--two{right:8%;bottom:22%;font-size:46px;opacity:.7}
+.casino-hero__showcase{position:absolute;right:5%;top:50%;width:230px;height:205px;transform:translateY(-50%);pointer-events:none}
+.casino-hero__coin{position:absolute;display:grid;place-items:center;border-radius:9999px;font-weight:1000}
+.casino-hero__coin--back{right:10px;top:4px;width:142px;height:142px;border:10px solid #f7c85c;background:radial-gradient(circle at 35% 25%,#fff1b2,#c77a22 72%);color:#6b3517;font-size:36px;box-shadow:0 12px 35px #09051b88}
+.casino-hero__coin--front{left:8px;bottom:3px;width:88px;height:88px;border:7px solid #fff0a8;background:linear-gradient(145deg,#ffdd75,#d58b23);color:#74410d;font-size:40px;box-shadow:0 10px 28px #09051b88}
+.casino-hero__card{position:absolute;right:0;bottom:0;display:flex;width:150px;height:88px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #fff5c6;border-radius:13px;background:linear-gradient(135deg,#f9d875,#b56a1b);color:#4a2510;box-shadow:0 12px 30px #09051b99;transform:rotate(-8deg)}
+.casino-hero__card span{font-size:8px;font-weight:900;letter-spacing:2px}.casino-hero__card strong{font-size:19px;font-weight:1000;letter-spacing:1px}.casino-hero__card i{font-size:10px;font-style:normal}
+.casino-game-placeholder{background:linear-gradient(145deg,#2d1b55,#6941a0 55%,#d28c39)}
+.casino-game-placeholder--1{background:linear-gradient(145deg,#142e56,#1a78a1 60%,#6cc6d4)}
+.casino-game-placeholder--2{background:linear-gradient(145deg,#432044,#9b3966 60%,#f0a44c)}
+.casino-game-placeholder--3{background:linear-gradient(145deg,#173d39,#177d69 60%,#c5a44a)}
+.casino-placeholder-art{position:absolute;right:13px;top:22px;color:rgba(255,255,255,.22);font-size:72px;font-weight:900;line-height:1;transition:transform .25s ease}
+.casino-game-placeholder:hover .casino-placeholder-art{transform:rotate(12deg) scale(1.08)}
+.casino-api-tile__art{position:relative;display:flex;min-height:92px;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#7e5bb4,#30204f 72%)}
+.casino-api-tile__art:before,.casino-api-tile__art:after{position:absolute;content:"";border:1px solid rgba(255,255,255,.17);border-radius:9999px}
+.casino-api-tile__art:before{width:120px;height:120px}
+.casino-api-tile__art:after{width:76px;height:76px}
+.casino-api-tile__art--1{background:radial-gradient(circle at 50% 40%,#c28a39,#593a1d 72%)}
+.casino-api-tile__art--2{background:radial-gradient(circle at 50% 40%,#287d9c,#17314f 72%)}
+.casino-api-tile__art--3{background:radial-gradient(circle at 50% 40%,#a94466,#48223f 72%)}
+.casino-api-tile__art--4{background:radial-gradient(circle at 50% 40%,#37846a,#1d3e39 72%)}
+@media(max-width:639px){.casino-hero__showcase{right:-55px;top:auto;bottom:-40px;transform:scale(.72);transform-origin:bottom right;opacity:.65}.casino-hero{padding-right:18px}.casino-hero__spark--one{right:26%;top:10%}}
+html.dailybet-dark .dailybet-casino .casino-featured,html.dailybet-dark .dailybet-casino section:not(.casino-hero){background:#20292d!important;border-color:#39464c!important}
+html.dailybet-dark .dailybet-casino .casino-category-nav{background:#20292d!important;border-color:#39464c!important}
+html.dailybet-dark .dailybet-casino .casino-category-nav button:not(.bg-\[\#1769e0\]){color:#cbd6db!important}
+html.dailybet-dark .dailybet-casino .casino-api-tile{background:#252f33!important;border-color:#3b484e!important}
+html.dailybet-dark .dailybet-casino .text-slate-900,html.dailybet-dark .dailybet-casino .text-slate-800{color:#edf2f4!important}
+html.dailybet-dark .dailybet-casino .text-slate-600,html.dailybet-dark .dailybet-casino .text-slate-500{color:#aab8bf!important}
