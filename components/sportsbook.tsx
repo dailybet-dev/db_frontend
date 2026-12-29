@@ -40,7 +40,8 @@ function Brand() {
 }
 
 export default function Sportsbook() {
-  const [pageMode, setPageMode] = useState<'home'|'football'>('home');
+  const [pageMode, setPageMode] = useState<'home'|'football'|'casino'>('home');
+  const [casinoCategory, setCasinoCategory] = useState('All games');
   const [homeTab, setHomeTab] = useState<'featured'|'upcoming'|'live'|'outrights'>('featured');
   const [showEarlyPayout, setShowEarlyPayout] = useState(false);
   const [sport, setSport] = useState<string>('Football');
@@ -206,7 +207,7 @@ export default function Sportsbook() {
         {[
           {label:'Football',icon:<Trophy size={15}/>,count:'24',click:()=>chooseSport('Football')},
           {label:'Live',icon:<Activity size={15}/>,count:'8',click:()=>{setAuthMode(null);setPageMode('football');setSport('All');setSelectedLeague('');setSelectedCountry('');setFilter('live');setMobileMenu(false)}},
-          {label:'Casino',icon:<Dices size={15}/>,count:'12',click:()=>setNotice('Casino games will be available when an approved casino provider is connected.')},
+          {label:'Casino',icon:<Dices size={15}/>,count:'',click:()=>{setAuthMode(null);setPageMode('casino');setMobileMenu(false)}},
           {label:'Virtuals',icon:<Gamepad2 size={15}/>,count:'6',click:()=>setNotice('Virtual games will be available when an approved virtual sports provider is connected.')},
           {label:'Popular',icon:<Flame size={15}/>,count:'10',click:()=>{chooseSport('Football');setFilter('all')}},
           {label:'Outrights',icon:<Award size={15}/>,count:'4',click:()=>setNotice('Outright markets will appear when a live sportsbook feed is integrated.')}
@@ -273,7 +274,63 @@ export default function Sportsbook() {
             {authMode==='join'&&<p className="text-center text-[10px] text-slate-500">By creating an account you accept the <u>Terms and Conditions</u>.</p>}
           </form>
         </section> : <>
-        {pageMode==='home' ? <div className="dailybet-home space-y-4 pb-4">
+        {pageMode==='casino' ? <div className="dailybet-casino space-y-4 pb-5">
+          <section className="casino-hero relative isolate min-h-[250px] overflow-hidden rounded-2xl px-5 py-7 text-white shadow-xl sm:min-h-[290px] sm:px-8 sm:py-9">
+            <div className="casino-hero__orb casino-hero__orb--one"/>
+            <div className="casino-hero__orb casino-hero__orb--two"/>
+            <div className="casino-hero__spark casino-hero__spark--one">✦</div>
+            <div className="casino-hero__spark casino-hero__spark--two">✧</div>
+            <div className="relative z-10 max-w-[560px]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber-200/30 bg-black/20 px-3 py-1.5 text-[9px] font-black tracking-[2px] text-amber-100"><Sparkles size={12}/> DAILYBET CASINO</span>
+              <h1 className="mt-4 text-3xl font-black leading-[1.05] tracking-[-1.2px] sm:text-5xl">A little thrill.<br/><span className="text-amber-300">A lot of play.</span></h1>
+              <p className="mt-3 max-w-md text-xs leading-5 text-white/80 sm:text-sm">Discover slots, crash games, live tables and instant-win favourites — all in one place.</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <button onClick={()=>setCasinoCategory('Popular')} className="rounded-lg bg-amber-300 px-4 py-2.5 text-xs font-black text-[#2a1641] shadow-lg transition hover:bg-amber-200">Explore popular games <ArrowDown size={14} className="ml-1 inline -rotate-90"/></button>
+                <button onClick={()=>setCasinoCategory('All games')} className="rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-extrabold text-white backdrop-blur-sm transition hover:bg-white/20">Browse categories</button>
+              </div>
+            </div>
+            <div className="casino-hero__showcase" aria-hidden="true">
+              <div className="casino-hero__coin casino-hero__coin--back">DB</div>
+              <div className="casino-hero__coin casino-hero__coin--front">✦</div>
+              <div className="casino-hero__card"><span>DAILYBET</span><strong>JACKPOT</strong><i>★　★　★</i></div>
+            </div>
+            <div className="absolute bottom-4 right-5 z-10 hidden text-right text-[9px] font-bold tracking-[1.5px] text-white/45 sm:block">YOUR NEXT FAVOURITE STARTS HERE</div>
+          </section>
+
+          <nav aria-label="Casino categories" className="casino-category-nav flex gap-2 overflow-x-auto rounded-xl border border-slate-200 bg-white p-2 shadow-sm [scrollbar-width:none]">
+            {[
+              {name:'All games',icon:<Gamepad2 size={15}/>},{name:'Popular',icon:<Flame size={15}/>},{name:'Originals',icon:<Sparkles size={15}/>},{name:'Hot',icon:<Zap size={15}/>},{name:'New',icon:<Award size={15}/>},{name:'Slots',icon:<Dices size={15}/>},{name:'Crash',icon:<Activity size={15}/>},{name:'Spinners',icon:<Globe size={15}/>},{name:'Wheel',icon:<CircleHelp size={15}/>},{name:'Jackpot',icon:<Trophy size={15}/>},{name:'Instant win',icon:<Zap size={15}/>},{name:'Live casino',icon:<UsersRound size={15}/>},{name:'Table & cards',icon:<Ticket size={15}/>}
+            ].map(item=><button key={item.name} onClick={()=>setCasinoCategory(item.name)} className={'flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-[10px] font-extrabold transition '+(casinoCategory===item.name?'bg-[#1769e0] text-white shadow-sm':'text-slate-600 hover:bg-slate-100')}><span className={casinoCategory===item.name?'text-white':'text-[#1769e0]'}>{item.icon}</span>{item.name}</button>)}
+          </nav>
+
+          <section className="casino-featured rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <div className="mb-3 flex items-center justify-between gap-3"><div><p className="text-[9px] font-black tracking-[1.8px] text-[#1769e0]">CURATED FOR YOU</p><h2 className="mt-1 text-base font-black text-slate-900">Most popular in Uganda</h2><p className="mt-1 text-[10px] text-slate-500">Your casino lobby, ready for the game catalogue.</p></div><span className="rounded-full bg-amber-50 px-2.5 py-1 text-[9px] font-black text-amber-700">FEATURED</span></div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {['Featured pick','Player favourite','New discovery','DailyBet exclusive'].map((label,i)=><article key={label} className={'casino-game-placeholder casino-game-placeholder--'+i+' relative flex min-h-[132px] flex-col justify-between overflow-hidden rounded-xl p-3 text-white sm:min-h-[155px]'}><span className="relative z-10 self-start rounded-full bg-black/25 px-2 py-1 text-[8px] font-black uppercase tracking-wide">{i===2?'NEW':i===3?'EXCLUSIVE':'COMING SOON'}</span><div className="casino-placeholder-art" aria-hidden="true">{['✦','♛','✧','★'][i]}</div><div className="relative z-10"><p className="text-[11px] font-black">{label}</p><p className="mt-0.5 text-[9px] text-white/70">Game catalogue loading</p></div></article>)}
+            </div>
+          </section>
+
+          {[
+            {title:'DailyBet Originals',category:'Originals',desc:'Unique games and exclusive experiences.',icon:'✦'},
+            {title:'Hot games',category:'Hot',desc:'Trending picks from the casino lobby.',icon:'🔥'},
+            {title:'Slots',category:'Slots',desc:'Classic reels, modern slots and big themes.',icon:'🎰'},
+            {title:'Crash games',category:'Crash',desc:'Fast rounds and multiplier-style games.',icon:'🚀'},
+            {title:'Spinners & wheels',category:'Spinners',desc:'Spin-based games and wheel favourites.',icon:'🌀'},
+            {title:'Instant win',category:'Instant win',desc:'Quick-play games with simple rounds.',icon:'⚡'},
+            {title:'Live casino',category:'Live casino',desc:'Live-hosted tables and real-time play.',icon:'🎲'},
+            {title:'Table & card games',category:'Table & cards',desc:'Explore familiar casino table formats.',icon:'♠'}
+          ].filter(section=>casinoCategory==='All games'||casinoCategory==='Popular'||section.category===casinoCategory||(casinoCategory==='Wheel'&&section.category==='Spinners')||(casinoCategory==='Jackpot'&&['Slots','Originals'].includes(section.category))||(casinoCategory==='New'&&['Originals','Hot'].includes(section.category))).map((section,index)=><section key={section.category} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <div className="mb-3 flex items-center justify-between gap-3"><div className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-lg">{section.icon}</span><div><h2 className="text-sm font-black text-slate-900">{section.title}</h2><p className="mt-0.5 text-[10px] text-slate-500">{section.desc}</p></div></div><button onClick={()=>setCasinoCategory(section.category)} className="shrink-0 text-[10px] font-black text-[#1769e0]">View all <span aria-hidden="true">→</span></button></div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
+              {Array.from({length:5},(_,i)=><article key={i} className="casino-api-tile group overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                <div className={'casino-api-tile__art casino-api-tile__art--'+((index+i)%5)}><span className="text-3xl opacity-80">{['✦','♛','⚡','🎲','★'][(index+i)%5]}</span><span className="absolute bottom-2 left-2 rounded-full bg-black/25 px-2 py-1 text-[8px] font-black tracking-wide text-white">API GAMES</span></div>
+                <div className="p-2.5"><p className="text-[10px] font-extrabold text-slate-800">Game slot {i+1}</p><p className="mt-1 text-[9px] text-slate-500">Waiting for provider feed</p></div>
+              </article>)}
+            </div>
+          </section>)}
+
+          <div className="flex items-start gap-2 rounded-lg border border-blue-100 bg-blue-50/70 p-3 text-[10px] leading-4 text-slate-500"><ShieldCheck size={15} className="mt-0.5 shrink-0 text-[#1769e0]"/><p><b className="text-slate-700">Casino catalogue preview.</b> Game cards and categories are design placeholders. Real games, artwork, availability and launch links will be supplied by the approved casino sportsbook APIs. 18+ only. Play responsibly.</p></div>
+        </div> : pageMode==='home' ? <div className="dailybet-home space-y-4 pb-4">
           <section className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#071b49] via-[#103d83] to-[#1769e0] px-5 py-6 text-white shadow-lg sm:px-7 sm:py-8">
             <div className="absolute -right-12 -top-20 -z-10 h-64 w-64 rounded-full border-[34px] border-white/[.07]"/>
             <div className="absolute bottom-[-90px] right-[22%] -z-10 h-48 w-48 rounded-full bg-cyan-300/10 blur-2xl"/>
