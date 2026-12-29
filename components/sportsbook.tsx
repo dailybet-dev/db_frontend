@@ -211,7 +211,7 @@ export default function Sportsbook() {
           {label:'Virtuals',icon:<Gamepad2 size={15}/>,count:'6',click:()=>setNotice('Virtual games will be available when an approved virtual sports provider is connected.')},
           {label:'Popular',icon:<Flame size={15}/>,count:'10',click:()=>{chooseSport('Football');setFilter('all')}},
           {label:'Outrights',icon:<Award size={15}/>,count:'4',click:()=>setNotice('Outright markets will appear when a live sportsbook feed is integrated.')}
-        ].map(item=><button key={item.label} onClick={item.click} className="flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-blue-50 transition hover:bg-white/10 sm:px-3"><span className="text-blue-200">{item.icon}</span><span>{item.label}</span><span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-extrabold leading-none text-blue-100">{item.count}</span></button>)}
+        ].map(item=><button key={item.label} onClick={item.click} className="flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-blue-50 transition hover:bg-white/10 sm:px-3"><span className="text-blue-200">{item.icon}</span><span>{item.label}</span>{item.count&&<span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-extrabold leading-none text-blue-100">{item.count}</span>}</button>)}
       </nav>
     </header>
 
@@ -299,7 +299,7 @@ export default function Sportsbook() {
 
           <nav aria-label="Casino categories" className="casino-category-nav flex gap-2 overflow-x-auto rounded-xl border border-slate-200 bg-white p-2 shadow-sm [scrollbar-width:none]">
             {[
-              {name:'All games',icon:<Gamepad2 size={15}/>},{name:'Popular',icon:<Flame size={15}/>},{name:'Originals',icon:<Sparkles size={15}/>},{name:'Hot',icon:<Zap size={15}/>},{name:'New',icon:<Award size={15}/>},{name:'Slots',icon:<Dices size={15}/>},{name:'Crash',icon:<Activity size={15}/>},{name:'Spinners',icon:<Globe size={15}/>},{name:'Wheel',icon:<CircleHelp size={15}/>},{name:'Jackpot',icon:<Trophy size={15}/>},{name:'Instant win',icon:<Zap size={15}/>},{name:'Live casino',icon:<UsersRound size={15}/>},{name:'Table & cards',icon:<Ticket size={15}/>}
+              {name:'All games',icon:<Gamepad2 size={15}/>},{name:'Popular',icon:<Flame size={15}/>},{name:'Originals',icon:<Sparkles size={15}/>},{name:'Hot',icon:<Zap size={15}/>},{name:'New',icon:<Award size={15}/>},{name:'Slots',icon:<Dices size={15}/>},{name:'Crash',icon:<Activity size={15}/>},{name:'Spinners',icon:<Globe size={15}/>},{name:'Wheel',icon:<CircleHelp size={15}/>},{name:'Jackpot',icon:<Trophy size={15}/>},{name:'Instant win',icon:<Zap size={15}/>},{name:'Live casino',icon:<UserRound size={15}/>},{name:'Table & cards',icon:<Ticket size={15}/>}
             ].map(item=><button key={item.name} onClick={()=>setCasinoCategory(item.name)} className={'flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-[10px] font-extrabold transition '+(casinoCategory===item.name?'bg-[#1769e0] text-white shadow-sm':'text-slate-600 hover:bg-slate-100')}><span className={casinoCategory===item.name?'text-white':'text-[#1769e0]'}>{item.icon}</span>{item.name}</button>)}
           </nav>
 
