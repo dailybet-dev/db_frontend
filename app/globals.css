@@ -94,7 +94,7 @@ html.dailybet-dark .dailybet-home [class~="bg-slate-50"]{background-color:#28333
 html.dailybet-dark .dailybet-home [class~="bg-slate-100"]{background-color:#303b40!important}
 html.dailybet-dark .dailybet-home [class~="bg-blue-50"]{background-color:#193654!important}
 html.dailybet-dark .dailybet-home [class~="bg-rose-50"]{background-color:#49272d!important}
-html.dailybet-dark .dailybet-home [class~="bg-gradient-to-br"]{background-image:linear-gradient(135deg,#202d34,#202629)!important}
+html.dailybet-dark .dailybet-home article[class~="bg-gradient-to-br"]{background-image:linear-gradient(135deg,#202d34,#202629)!important}
 html.dailybet-dark .dailybet-home .text-slate-900,
 html.dailybet-dark .dailybet-home .text-slate-800,
 html.dailybet-dark .dailybet-home .text-slate-700{color:#e6edf0!important}
