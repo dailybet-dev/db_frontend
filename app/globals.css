@@ -171,3 +171,38 @@ html.dailybet-dark .dailybet-casino .casino-category-nav button:not(.bg-\[\#1769
 html.dailybet-dark .dailybet-casino .casino-api-tile{background:#252f33!important;border-color:#3b484e!important}
 html.dailybet-dark .dailybet-casino .text-slate-900,html.dailybet-dark .dailybet-casino .text-slate-800{color:#edf2f4!important}
 html.dailybet-dark .dailybet-casino .text-slate-600,html.dailybet-dark .dailybet-casino .text-slate-500{color:#aab8bf!important}
+
+
+/* Virtual sports page layout and theme. */
+.virtuals-heading__top{background:linear-gradient(105deg,#f7faff 0%,#ffffff 62%,#edf5ff 100%)}
+.virtuals-statusbar{background:#f8fafc}
+.virtuals-statusbar button{color:#64748b;border-bottom:2px solid transparent}
+.virtuals-statusbar button:hover{background:#eff6ff;color:#1769e0}
+.virtuals-statusbar button.virtuals-statusbar__active{background:#edf4ff;border-bottom-color:#1769e0;color:#1558bd}
+.virtuals-round__sub{background:#f8fafc}
+.virtuals-fixture-placeholder{transition:border-color .18s ease,background .18s ease}
+.virtuals-fixture-placeholder:hover{border-color:#93b8ef;background:#f4f8ff}
+html.dailybet-dark .dailybet-virtuals .virtuals-heading,
+html.dailybet-dark .dailybet-virtuals .virtuals-markets,
+html.dailybet-dark .dailybet-virtuals .virtuals-round,
+html.dailybet-dark .dailybet-virtuals section{background:#20292d!important;border-color:#39464c!important}
+html.dailybet-dark .dailybet-virtuals .virtuals-heading__top{background:linear-gradient(105deg,#202d3a,#20292d 65%,#263542)!important}
+html.dailybet-dark .dailybet-virtuals .virtuals-statusbar,
+html.dailybet-dark .dailybet-virtuals .virtuals-round__sub,
+html.dailybet-dark .dailybet-virtuals .virtuals-league-group>div:first-child{background:#252f33!important;border-color:#39464c!important}
+html.dailybet-dark .dailybet-virtuals .virtuals-statusbar button{color:#aab8bf}
+html.dailybet-dark .dailybet-virtuals .virtuals-statusbar button.virtuals-statusbar__active{background:#263b52;color:#8dbbff;border-bottom-color:#4388ed}
+html.dailybet-dark .dailybet-virtuals .virtuals-fixture-placeholder{background:#252f33!important;border-color:#46565d!important}
+html.dailybet-dark .dailybet-virtuals .virtuals-fixture-placeholder .bg-white{background:#303c42!important;border-color:#46565d!important}
+html.dailybet-dark .dailybet-virtuals .text-slate-900,
+html.dailybet-dark .dailybet-virtuals .text-slate-800,
+html.dailybet-dark .dailybet-virtuals .text-slate-700,
+html.dailybet-dark .dailybet-virtuals .text-slate-600{color:#dce5e9!important}
+html.dailybet-dark .dailybet-virtuals .text-slate-500,
+html.dailybet-dark .dailybet-virtuals .text-slate-400{color:#aab8bf!important}
+html.dailybet-dark .dailybet-virtuals .border-slate-100,
+html.dailybet-dark .dailybet-virtuals .border-slate-200{border-color:#39464c!important}
+html.dailybet-dark .dailybet-virtuals .bg-slate-50,
+html.dailybet-dark .dailybet-virtuals .bg-slate-50\/70,
+html.dailybet-dark .dailybet-virtuals .bg-slate-100{background:#252f33!important}
+html.dailybet-dark .dailybet-virtuals .bg-blue-50{background:#263b52!important}
