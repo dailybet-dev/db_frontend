@@ -30,3 +30,16 @@ html.dailybet-dark input::placeholder{color:#9aa8af}
 html.dailybet-dark .bg-blue-50{background-color:#172f50!important}
 html.dailybet-dark .text-blue-700,html.dailybet-dark .text-blue-800{color:#9ac4ff!important}
 html.dailybet-dark .border-blue-100{border-color:#294c75!important}
+
+
+/* Betslip and share surfaces follow the selected theme. */
+html.dailybet-dark .betslip-card{background:#202629!important;color:#e8edf0!important;border-color:#3a454a!important}
+html.dailybet-dark .betslip-card .border-slate-200{border-color:#3a454a!important}
+html.dailybet-dark .betslip-card .bg-slate-100,html.dailybet-dark .betslip-card .bg-slate-50{background:#171c1e!important}
+html.dailybet-dark .betslip-card .text-slate-500,html.dailybet-dark .betslip-card .text-slate-400{color:#aab6bd!important}
+html.dailybet-dark .betslip-card .text-slate-700,html.dailybet-dark .betslip-card .text-slate-900{color:#e8edf0!important}
+html.dailybet-dark .betslip-card input{background:#171c1e!important;color:#edf2f4!important;border-color:#465258!important}
+html.dailybet-dark .share-booking-modal{background:#242a2d!important;color:#f1f5f7!important;border-color:#3a454a!important}
+html.dailybet-dark .share-modal-close{background:#30383b!important;color:#e5ebee!important}
+html.dailybet-dark .share-booking-modal a,html.dailybet-dark .share-booking-modal button:not(.share-modal-close){border-color:#7b898f;color:#f1f5f7}
+html.dailybet-dark .share-booking-modal a:hover,html.dailybet-dark .share-booking-modal button:hover{background:rgba(255,255,255,.1)}
