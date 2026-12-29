@@ -314,13 +314,13 @@ export default function Sportsbook() {
         </div>
         <div className="mt-4 flex items-center justify-center gap-3">
           <a href={`https://wa.me/?text=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on WhatsApp" className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 text-slate-700 transition hover:bg-slate-100"><MessageCircle size={23}/></a>
-          <button onClick={copyBookingCode} aria-label="Copy booking code" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-white transition hover:bg-white/10"><Link2 size={22}/></button>
-          <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on X" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-[25px] leading-none text-white transition hover:bg-white/10">𝕏</a>
-          <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on Facebook" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-white transition hover:bg-white/10"><Facebook size={22}/></a>
+          <button onClick={copyBookingCode} aria-label="Copy booking code" className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 text-slate-700 transition hover:bg-slate-100"><Link2 size={22}/></button>
+          <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on X" className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 text-[25px] leading-none text-slate-700 transition hover:bg-slate-100">𝕏</a>
+          <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on Facebook" className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 text-slate-700 transition hover:bg-slate-100"><Facebook size={22}/></a>
         </div>
         <div className="mt-4 text-center">
           <p className="text-xs font-extrabold">Booking Code:</p>
-          <button onClick={copyBookingCode} className="mt-2 inline-flex items-center gap-2 text-sm font-extrabold underline decoration-white/70 underline-offset-2">
+          <button onClick={copyBookingCode} className="mt-2 inline-flex items-center gap-2 text-sm font-extrabold text-slate-700 underline decoration-slate-400 underline-offset-2">
             {bookingCodeCopied?<Check size={19}/>:<Copy size={19}/>}
             <span>{slipBookingCode}</span>
           </button>
