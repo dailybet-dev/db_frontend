@@ -230,3 +230,8 @@ html.dailybet-dark .dailybet-outrights .text-slate-400{color:#aab8bf!important}
 html.dailybet-dark .dailybet-outrights .border-slate-100,
 html.dailybet-dark .dailybet-outrights .border-slate-200{border-color:#39464c!important}
 html.dailybet-dark .dailybet-outrights input{background:transparent!important;color:#edf2f4!important}
+
+
+/* Keep the home hero's primary CTA high-contrast in dark mode. */
+html.dailybet-dark .dailybet-home section:first-child button.bg-white{background-color:#fff!important;color:#0b2b65!important}
+html.dailybet-dark .dailybet-home section:first-child button.bg-white:hover{background-color:#eaf2ff!important;color:#0b2b65!important}
