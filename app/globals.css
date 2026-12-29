@@ -43,3 +43,6 @@ html.dailybet-dark .share-booking-modal{background:#242a2d!important;color:#f1f5
 html.dailybet-dark .share-modal-close{background:#30383b!important;color:#e5ebee!important}
 html.dailybet-dark .share-booking-modal a,html.dailybet-dark .share-booking-modal button:not(.share-modal-close){border-color:#7b898f;color:#f1f5f7}
 html.dailybet-dark .share-booking-modal a:hover,html.dailybet-dark .share-booking-modal button:hover{background:rgba(255,255,255,.1)}
+
+html.dailybet-dark main input,html.dailybet-dark main select{background-color:#171c1e!important;color:#edf2f4!important;border-color:#465258!important}
+html.dailybet-dark main input::placeholder{color:#9aa8af!important}
