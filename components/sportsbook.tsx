@@ -70,7 +70,8 @@ export default function Sportsbook() {
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem('dailybet-theme');
-    if (savedTheme === 'dark') setDarkTheme(true);
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setDarkTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
   }, []);
 
   useEffect(() => {
@@ -164,22 +165,22 @@ export default function Sportsbook() {
     setSelectedCountry(region); setSelectedLeague(''); setSport('All'); setFilter('all'); setMobileMenu(false);
   }
 
-  const slip = <section className="overflow-hidden rounded-xl border border-slate-700 bg-[#202629] text-white shadow-lg">
-    <div className="flex items-center justify-between border-b border-white/10 px-3 py-3">
+  const slip = <section className="betslip-card overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-900 shadow-lg">
+    <div className="flex items-center justify-between border-b border-slate-200 px-3 py-3">
       <div className="flex items-center gap-2"><Ticket size={15}/><h2 className="text-xs font-extrabold">Betslip</h2></div>
-      {picks.length>0&&<button onClick={()=>setPicks([])} className="text-[10px] font-bold underline text-white/70">Clear Betslip</button>}
-      {slipOpen&&<button aria-label="Close bet slip" onClick={()=>setSlipOpen(false)} className="rounded-md p-1 text-white/70"><X size={18}/></button>}
+      {picks.length>0&&<button onClick={()=>setPicks([])} className="text-[10px] font-bold underline text-slate-500">Clear Betslip</button>}
+      {slipOpen&&<button aria-label="Close bet slip" onClick={()=>setSlipOpen(false)} className="rounded-md p-1 text-slate-500"><X size={18}/></button>}
     </div>
-    {picks.length===0?<div className="flex flex-col items-center px-5 py-9 text-center"><div className="mb-3 grid h-14 w-14 place-items-center rounded-full border border-[#1769e0]/30 bg-[#1769e0]/15 text-[#79adff]"><Ticket size={27} strokeWidth={1.8}/></div><p className="text-sm font-extrabold">Betslip is empty</p><p className="mt-1.5 max-w-[210px] text-[10px] leading-4 text-white/55">Select odds from a match to add your first pick.</p><div className="mt-4 flex w-full flex-col gap-2"><button onClick={()=>setNotice('How to bet: 1. Choose a sport and match. 2. Tap an odd to add it to your betslip. 3. Enter your stake to view potential winnings.')} className="w-full rounded-lg bg-[#1769e0] px-3 py-2.5 text-[10px] font-extrabold text-white transition hover:bg-[#2d7df0]">Learn How to Bet</button><button onClick={()=>{setSport('All');setSelectedLeague('');setSelectedCountry('');setFilter('all');setSlipOpen(false);mainRef.current?.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'});}} className="w-full rounded-lg border border-white/20 bg-white/[.06] px-3 py-2.5 text-[10px] font-extrabold text-white transition hover:bg-white/10">Discover More Sports</button></div></div>:
+    {picks.length===0?<div className="flex flex-col items-center px-5 py-9 text-center"><div className="mb-3 grid h-14 w-14 place-items-center rounded-full border border-[#1769e0]/30 bg-[#1769e0]/15 text-[#79adff]"><Ticket size={27} strokeWidth={1.8}/></div><p className="text-sm font-extrabold">Betslip is empty</p><p className="mt-1.5 max-w-[210px] text-[10px] leading-4 text-slate-500">Select odds from a match to add your first pick.</p><div className="mt-4 flex w-full flex-col gap-2"><button onClick={()=>setNotice('How to bet: 1. Choose a sport and match. 2. Tap an odd to add it to your betslip. 3. Enter your stake to view potential winnings.')} className="w-full rounded-lg bg-[#1769e0] px-3 py-2.5 text-[10px] font-extrabold text-white transition hover:bg-[#2d7df0]">Learn How to Bet</button><button onClick={()=>{setSport('All');setSelectedLeague('');setSelectedCountry('');setFilter('all');setSlipOpen(false);mainRef.current?.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'});}} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-[10px] font-extrabold text-slate-700 transition hover:bg-slate-100">Discover More Sports</button></div></div>:
     <div className="p-2.5">
-      <div className="mb-2 flex items-center justify-between rounded-md bg-[#171c1e] px-2.5 py-2"><div><p className="text-[9px] font-bold text-white/55">BOOKING CODE</p><p className="text-sm font-black tracking-wider">{slipBookingCode}</p></div><button onClick={shareSlipBookingCode} className="rounded-md bg-[#1769e0] px-2.5 py-1.5 text-[10px] font-extrabold"><Share2 size={12} className="mr-1 inline"/>Share</button></div>
-      <div className="space-y-1.5">{picks.map(p=><div key={p.key} className="relative rounded-md border border-white/10 bg-[#252c2f] px-2.5 py-2 pr-8"><button aria-label="Remove pick" onClick={()=>setPicks(old=>old.filter(x=>x.key!==p.key))} className="absolute right-2 top-2 text-white/45 hover:text-white"><X size={14}/></button><p className="text-[10px] font-bold leading-4">{p.home} - {p.away}</p><p className="mt-1 text-[9px] text-white/55">{p.selection} · {p.league}</p><p className="mt-1 text-[11px] font-black text-[#9bd900]">{p.price.toFixed(2)}</p></div>)}</div>
-      <label htmlFor="betslip-stake" className="mt-3 block text-[10px] font-bold">Stake (UGX)</label><input id="betslip-stake" type="number" min="1" step="1" value={stake} onChange={e=>setStake(e.target.value)} className="mt-1 w-full rounded-md border border-white/20 bg-[#171c1e] px-3 py-2 text-xs text-white outline-none focus:border-[#1769e0]"/>
-      <p className="mt-1 text-[9px] text-white/50">Min Stake is UGX 1.00</p>
+      <div className="mb-2 flex items-center justify-between rounded-md bg-slate-100 px-2.5 py-2"><div><p className="text-[9px] font-bold text-slate-500">BOOKING CODE</p><p className="text-sm font-black tracking-wider">{slipBookingCode}</p></div><button onClick={shareSlipBookingCode} className="rounded-md bg-[#1769e0] px-2.5 py-1.5 text-[10px] font-extrabold"><Share2 size={12} className="mr-1 inline"/>Share</button></div>
+      <div className="space-y-1.5">{picks.map(p=><div key={p.key} className="relative rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 pr-8"><button aria-label="Remove pick" onClick={()=>setPicks(old=>old.filter(x=>x.key!==p.key))} className="absolute right-2 top-2 text-slate-400 hover:text-slate-800"><X size={14}/></button><p className="text-[10px] font-bold leading-4">{p.home} - {p.away}</p><p className="mt-1 text-[9px] text-slate-500">{p.selection} · {p.league}</p><p className="mt-1 text-[11px] font-black text-[#9bd900]">{p.price.toFixed(2)}</p></div>)}</div>
+      <label htmlFor="betslip-stake" className="mt-3 block text-[10px] font-bold text-slate-700">Stake (UGX)</label><input id="betslip-stake" type="number" min="1" step="1" value={stake} onChange={e=>setStake(e.target.value)} className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#1769e0]"/>
+      <p className="mt-1 text-[9px] text-slate-500">Min Stake is UGX 1.00</p>
       <div className="mt-3 space-y-1 text-[10px]"><div className="flex justify-between"><span>Odds:</span><b>{combined.toFixed(2)}</b></div><div className="flex justify-between"><span>Potential Winnings:</span><b>UGX {potentialWinnings.toLocaleString('en-UG',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div><div className="flex justify-between"><span>Win Bonus:</span><b>UGX {winBonus.toFixed(2)}</b></div><div className="flex justify-between text-xs font-black"><span>Payout:</span><b>UGX {(payout+winBonus).toLocaleString('en-UG',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div></div>
       <div className="mt-3 rounded-md bg-[#126b7c] px-3 py-2 text-[10px] leading-4">Build your betslip by adding more selections. <b className="underline">Read more</b></div>
       <button onClick={()=>setAuthMode('login')} className="mt-3 w-full rounded-md bg-[#1769e0] px-3 py-3 text-xs font-extrabold text-white">Log In to Place Bet</button>
-      <p className="mt-2 text-center text-[9px] text-white/50">Don’t have an account? <button onClick={()=>setAuthMode('join')} className="font-bold underline text-white">Join Now</button></p>
+      <p className="mt-2 text-center text-[9px] text-slate-500">Don’t have an account? <button onClick={()=>setAuthMode('join')} className="font-bold underline text-slate-800">Join Now</button></p>
     </div>}
   </section>;
 
@@ -236,6 +237,33 @@ export default function Sportsbook() {
       </aside>
 
       <main ref={mainRef} className="min-w-0 lg:max-h-[calc(100vh-140px)] lg:overflow-y-auto lg:overscroll-y-contain touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {authMode ? <section className="mx-auto my-6 w-full max-w-[560px] overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl sm:my-10">
+          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+            <div className="flex gap-2">
+              <button onClick={()=>setAuthMode('login')} className={'rounded-full px-4 py-2 text-xs font-bold '+(authMode==='login'?'bg-blue-100 text-blue-800':'text-slate-500')}>Log In</button>
+              <button onClick={()=>setAuthMode('join')} className={'rounded-full px-4 py-2 text-xs font-bold '+(authMode==='join'?'bg-blue-100 text-blue-800':'text-slate-500')}>Join Now</button>
+            </div>
+            <button onClick={()=>setAuthMode(null)} aria-label="Back to sportsbook" className="rounded p-1 text-slate-500 hover:bg-slate-100"><X size={19}/></button>
+          </div>
+          <form onSubmit={e=>{e.preventDefault();setAuthMode(null);setNotice(authMode==='login'?'Login service is not connected yet.':'Registration service is not connected yet.')}} className="space-y-3 p-4 sm:p-6">
+            <h2 className="mb-1 text-lg font-extrabold">{authMode==='login'?'Log In to DailyBet':'Join DailyBet'}</h2>
+            <p className="mb-4 text-xs text-slate-500">{authMode==='login'?'Welcome back. Enter your details to continue.':'Create your account to get started.'}</p>
+            <label className="block text-xs font-semibold text-slate-700">Mobile Number<div className="mt-1 flex overflow-hidden rounded-lg border border-slate-300"><span className="flex items-center border-r border-slate-200 bg-slate-50 px-3 text-xs">🇺🇬　+256</span><input required inputMode="numeric" pattern="[0-9]{9}" placeholder="123456789" className="min-w-0 flex-1 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none"/></div></label>
+            <label className="block text-xs font-semibold text-slate-700">Password<input required minLength={4} type="password" placeholder="Password" className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none"/></label>
+            {authMode==='login'?<><label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox"/>Keep me logged in on this device</label><button type="button" onClick={()=>setNotice('Password recovery will be available when account services are connected.')} className="w-full text-center text-xs font-bold text-blue-700 underline">Forgot Password?</button></>:<>
+              <label className="block text-xs font-semibold text-slate-700">First Name<input required className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none"/></label>
+              <label className="block text-xs font-semibold text-slate-700">Last Name<input required className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none"/></label>
+              <label className="block text-xs font-semibold text-slate-700">Location<select required defaultValue="" className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900"><option value="" disabled>Select district</option>{['Kampala','Wakiso','Mukono','Jinja','Mbarara','Gulu','Lira','Mbale','Masaka','Arua','Fort Portal','Hoima','Other'].map(x=><option key={x}>{x}</option>)}</select></label>
+              <label className="block text-xs font-semibold text-slate-700">Nationality<select className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900"><option>Ugandan</option><option>Other</option></select></label>
+              <label className="block text-xs font-semibold text-slate-700">National Identification Number<input className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none"/></label>
+              <p className="text-[10px] leading-4 text-slate-500">Don’t know your NIN? Dial *216# with your Application ID to check, or contact NIRA for help.</p>
+            </>}
+            <button type="submit" className="w-full rounded-lg bg-[#1769e0] px-4 py-3 text-xs font-extrabold text-white">{authMode==='login'?'Log In':'Join Now'}</button>
+            <div className="flex items-center gap-3 py-1 text-[10px] text-slate-400"><span className="h-px flex-1 bg-slate-200"/>or<span className="h-px flex-1 bg-slate-200"/></div>
+            <p className="text-center text-xs text-slate-600">{authMode==='login'?'Don’t have an account?':'Already have an account?'} <button type="button" onClick={()=>setAuthMode(authMode==='login'?'join':'login')} className="font-bold text-blue-700 underline">{authMode==='login'?'Join Now':'Log In'}</button></p>
+            {authMode==='join'&&<p className="text-center text-[10px] text-slate-500">By creating an account you accept the <u>Terms and Conditions</u>.</p>}
+          </form>
+        </section> : <>
         <nav className="mb-3 flex gap-1.5 overflow-x-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">{sports.map(s=><button key={s.name} onClick={()=>chooseSport(s.name)} className={'shrink-0 rounded-lg px-3 py-2.5 text-xs font-extrabold transition sm:flex-1 sm:px-2 '+((sport===s.name||(s.name==='Live'&&filter==='live'))?'bg-[#1769e0] text-white':'text-slate-500 hover:bg-slate-100')}><span className="mr-1.5">{s.icon}</span>{s.name}</button>)}</nav>
         <section className="relative mb-3 overflow-hidden rounded-xl bg-gradient-to-r from-[#071b49] via-[#103e8d] to-[#1769e0] px-4 py-5 text-white sm:px-6 sm:py-6"><div className="absolute -right-6 -top-20 h-56 w-56 rounded-full border-[24px] border-white/[.06]"/><div className="relative z-10 flex items-center justify-between gap-3"><div><p className="text-[9px] font-black tracking-[2px] text-blue-200 sm:text-[10px]">WELCOME TO DAILYBET</p><h1 className="mt-2 text-[21px] font-black tracking-tight sm:text-[27px]">Every match. Every moment.</h1><p className="mt-1.5 max-w-sm text-[11px] leading-5 text-blue-100 sm:text-xs">Follow the action, explore markets and build your bet slip.</p></div><div className="hidden rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-[11px] font-extrabold sm:block"><ShieldCheck className="mr-1.5 inline" size={15}/>DAILYBET</div></div></section>
         <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_4px_18px_rgba(7,27,73,.04)]">
@@ -248,6 +276,7 @@ export default function Sportsbook() {
           </div>)}
         </section>
         <div className="mt-3 flex items-start gap-2 rounded-lg border border-blue-100 bg-blue-50/70 p-3 text-[10px] leading-4 text-slate-500"><CircleHelp size={15} className="mt-0.5 shrink-0 text-[#1769e0]"/><p><b className="text-slate-700">Preview environment.</b> Fixtures and prices are illustrative, not live. Real-time odds and bet placement are disabled until approved sportsbook infrastructure is connected.</p></div>
+        </>}
       </main>
 
       <aside className="hidden max-h-[calc(100vh-140px)] space-y-3 overflow-y-auto overscroll-y-contain touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:block">        <section className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
@@ -278,13 +307,13 @@ export default function Sportsbook() {
     {showBackToTop && <button onClick={()=>{mainRef.current?.scrollTo({top:0,behavior:"smooth"});window.scrollTo({top:0,behavior:"smooth"});}} className="fixed bottom-24 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#173a78] bg-[#071b49] px-4 py-3 text-xs font-extrabold text-white shadow-[0_8px_24px_rgba(7,27,73,.3)] transition hover:border-[#2d7df0] hover:bg-[#103e8d] lg:bottom-6" aria-label="Back to top"><ArrowDown size={14} className="rotate-180"/>Back to top</button>}
     {slipOpen&&<div className="fixed inset-0 z-50 flex items-end justify-center bg-[#071b49]/55 sm:items-center lg:hidden" onClick={e=>{if(e.target===e.currentTarget)setSlipOpen(false)}}><div className="max-h-[88vh] w-full overflow-y-auto rounded-t-2xl bg-white p-3 pb-[max(16px,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-md sm:rounded-2xl">{slip}</div></div>}
     {shareModalOpen&&<div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/65 px-4 py-6" onClick={e=>{if(e.target===e.currentTarget)setShareModalOpen(false)}}>
-      <section role="dialog" aria-modal="true" aria-labelledby="share-betslip-title" className="relative w-full max-w-[420px] rounded-2xl border border-white/10 bg-[#242a2d] px-5 pb-6 pt-4 text-white shadow-2xl">
+      <section role="dialog" aria-modal="true" aria-labelledby="share-betslip-title" className="share-booking-modal relative w-full max-w-[420px] rounded-2xl border border-slate-200 bg-white px-5 pb-6 pt-4 text-slate-900 shadow-2xl">
         <div className="flex items-center justify-between">
           <h2 id="share-betslip-title" className="text-base font-extrabold">Share Your Betslip</h2>
-          <button onClick={()=>setShareModalOpen(false)} aria-label="Close share dialog" className="grid h-8 w-8 place-items-center rounded-full bg-[#30383b] text-white/75 hover:bg-[#3b4448]"><X size={19}/></button>
+          <button onClick={()=>setShareModalOpen(false)} aria-label="Close share dialog" className="share-modal-close grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200"><X size={19}/></button>
         </div>
         <div className="mt-4 flex items-center justify-center gap-3">
-          <a href={`https://wa.me/?text=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on WhatsApp" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-white transition hover:bg-white/10"><MessageCircle size={23}/></a>
+          <a href={`https://wa.me/?text=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on WhatsApp" className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 text-slate-700 transition hover:bg-slate-100"><MessageCircle size={23}/></a>
           <button onClick={copyBookingCode} aria-label="Copy booking code" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-white transition hover:bg-white/10"><Link2 size={22}/></button>
           <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on X" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-[25px] leading-none text-white transition hover:bg-white/10">𝕏</a>
           <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent('DailyBet booking code: '+slipBookingCode)}`} target="_blank" rel="noreferrer" aria-label="Share on Facebook" className="grid h-10 w-10 place-items-center rounded-lg border border-white/80 text-white transition hover:bg-white/10"><Facebook size={22}/></a>
@@ -299,26 +328,6 @@ export default function Sportsbook() {
         </div>
       </section>
     </div>}
-    {authMode&&<div className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/65 px-3 py-6 sm:items-center"><section role="dialog" aria-modal="true" aria-labelledby="auth-title" className="my-auto w-full max-w-[560px] overflow-hidden rounded-2xl border border-white/10 bg-[#242a2d] text-white shadow-2xl">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3"><div className="flex gap-2"><button onClick={()=>setAuthMode('login')} className={'rounded-full px-4 py-2 text-xs font-bold '+(authMode==='login'?'bg-[#454d50]':'text-white/65')}>Log In</button><button onClick={()=>setAuthMode('join')} className={'rounded-full px-4 py-2 text-xs font-bold '+(authMode==='join'?'bg-[#454d50]':'text-white/65')}>Join Now</button></div><button onClick={()=>setAuthMode(null)} aria-label="Close" className="rounded p-1 text-white/65"><X size={19}/></button></div>
-      <form onSubmit={e=>{e.preventDefault();setAuthMode(null);setNotice(authMode==='login'?'Login service is not connected yet.':'Registration service is not connected yet.')}} className="space-y-3 p-4">
-        <h2 id="auth-title" className="mb-1 text-base font-extrabold">{authMode==='login'?'Log In':'Join DailyBet'}</h2>
-        <label className="block text-xs font-semibold">Mobile Number<div className="mt-1 flex overflow-hidden rounded-lg border border-white/35"><span className="flex items-center border-r border-white/20 bg-[#1b2022] px-3 text-xs">🇺🇬　+256</span><input required inputMode="numeric" pattern="[0-9]{9}" placeholder="123456789" className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm outline-none"/></div></label>
-        <label className="block text-xs font-semibold">Password<input required minLength={4} type="password" placeholder="Password" className="mt-1 w-full rounded-lg border border-white/35 bg-transparent px-3 py-2.5 text-sm outline-none"/></label>
-        {authMode==='login'?<><label className="flex items-center gap-2 text-xs text-white/80"><input type="checkbox"/>Keep me logged in on this device</label><button type="button" onClick={()=>setNotice('Password recovery will be available when account services are connected.')} className="w-full text-center text-xs font-bold underline">Forgot Password?</button></>:<>
-          <label className="block text-xs font-semibold">First Name<input required className="mt-1 w-full rounded-lg border border-white/35 bg-transparent px-3 py-2.5 text-sm outline-none"/></label>
-          <label className="block text-xs font-semibold">Last Name<input required className="mt-1 w-full rounded-lg border border-white/35 bg-transparent px-3 py-2.5 text-sm outline-none"/></label>
-          <label className="block text-xs font-semibold">Location<select required defaultValue="" className="mt-1 w-full rounded-lg border border-white/35 bg-[#242a2d] px-3 py-2.5 text-sm"><option value="" disabled>Select district</option>{['Kampala','Wakiso','Mukono','Jinja','Mbarara','Gulu','Lira','Mbale','Masaka','Arua','Fort Portal','Hoima','Other'].map(x=><option key={x}>{x}</option>)}</select></label>
-          <label className="block text-xs font-semibold">Nationality<select className="mt-1 w-full rounded-lg border border-white/35 bg-[#242a2d] px-3 py-2.5 text-sm"><option>Ugandan</option><option>Other</option></select></label>
-          <label className="block text-xs font-semibold">National Identification Number<input className="mt-1 w-full rounded-lg border border-white/35 bg-transparent px-3 py-2.5 text-sm outline-none"/></label>
-          <p className="text-[10px] leading-4 text-white/60">Don’t know your NIN? Dial *216# with your Application ID to check, or contact NIRA for help.</p>
-        </>}
-        <button type="submit" className="w-full rounded-lg bg-[#1769e0] px-4 py-3 text-xs font-extrabold">{authMode==='login'?'Log In':'Join Now'}</button>
-        <div className="flex items-center gap-3 py-1 text-[10px] text-white/55"><span className="h-px flex-1 bg-white/25"/>or<span className="h-px flex-1 bg-white/25"/></div>
-        <p className="text-center text-xs">{authMode==='login'?'Don’t have an account?':'Already have an account?'} <button type="button" onClick={()=>setAuthMode(authMode==='login'?'join':'login')} className="font-bold underline">{authMode==='login'?'Join Now':'Log In'}</button></p>
-        {authMode==='join'&&<p className="text-center text-[10px] text-white/55">By creating an account you accept the <u>Terms and Conditions</u>.</p>}
-      </form>
-    </section></div>}
     {notice&&<div role="status" className="fixed bottom-20 left-1/2 z-[60] flex w-[calc(100%-24px)] max-w-lg -translate-x-1/2 items-start gap-3 rounded-xl bg-[#071b49] px-4 py-3.5 text-xs leading-5 text-white shadow-xl lg:bottom-6"><Smartphone size={17} className="mt-0.5 shrink-0 text-blue-300"/><p className="flex-1">{notice}</p><button aria-label="Dismiss" onClick={()=>setNotice('')} className="shrink-0 text-white/70 hover:text-white"><X size={17}/></button></div>}
   </div>;
 }
