@@ -58,7 +58,7 @@ export default function Sportsbook() {
   const [filter, setFilter] = useState<'all'|'live'|'upcoming'>('all');
   const [query, setQuery] = useState('');
   const [picks, setPicks] = useState<Pick[]>([]);
-  const [stake, setStake] = useState('1000');
+  const [stake, setStake] = useState('1.00');
   const [slipOpen, setSlipOpen] = useState(false);
   const [notice, setNotice] = useState('');
   const [mobileMenu, setMobileMenu] = useState(false);
