@@ -166,11 +166,11 @@ export default function Sportsbook() {
 
   const slip = <section className="overflow-hidden rounded-xl border border-slate-700 bg-[#202629] text-white shadow-lg">
     <div className="flex items-center justify-between border-b border-white/10 px-3 py-3">
-      <div className="flex items-center gap-2"><Ticket size={15}/><h2 className="text-xs font-extrabold">Booking Code</h2></div>
+      <div className="flex items-center gap-2"><Ticket size={15}/><h2 className="text-xs font-extrabold">Betslip</h2></div>
       {picks.length>0&&<button onClick={()=>setPicks([])} className="text-[10px] font-bold underline text-white/70">Clear Betslip</button>}
       {slipOpen&&<button aria-label="Close bet slip" onClick={()=>setSlipOpen(false)} className="rounded-md p-1 text-white/70"><X size={18}/></button>}
     </div>
-    {picks.length===0?<div className="px-5 py-9 text-center"><Ticket size={23} className="mx-auto mb-2 text-white/50"/><p className="text-xs font-bold">Your betslip is empty</p><p className="mt-1 text-[10px] text-white/55">Select odds to add your picks.</p></div>:
+    {picks.length===0?<div className="flex flex-col items-center px-5 py-9 text-center"><div className="mb-3 grid h-14 w-14 place-items-center rounded-full border border-[#1769e0]/30 bg-[#1769e0]/15 text-[#79adff]"><Ticket size={27} strokeWidth={1.8}/></div><p className="text-sm font-extrabold">Betslip is empty</p><p className="mt-1.5 max-w-[210px] text-[10px] leading-4 text-white/55">Select odds from a match to add your first pick.</p></div>:
     <div className="p-2.5">
       <div className="mb-2 flex items-center justify-between rounded-md bg-[#171c1e] px-2.5 py-2"><div><p className="text-[9px] font-bold text-white/55">BOOKING CODE</p><p className="text-sm font-black tracking-wider">{slipBookingCode}</p></div><button onClick={shareSlipBookingCode} className="rounded-md bg-[#1769e0] px-2.5 py-1.5 text-[10px] font-extrabold"><Share2 size={12} className="mr-1 inline"/>Share</button></div>
       <div className="space-y-1.5">{picks.map(p=><div key={p.key} className="relative rounded-md border border-white/10 bg-[#252c2f] px-2.5 py-2 pr-8"><button aria-label="Remove pick" onClick={()=>setPicks(old=>old.filter(x=>x.key!==p.key))} className="absolute right-2 top-2 text-white/45 hover:text-white"><X size={14}/></button><p className="text-[10px] font-bold leading-4">{p.home} - {p.away}</p><p className="mt-1 text-[9px] text-white/55">{p.selection} · {p.league}</p><p className="mt-1 text-[11px] font-black text-[#9bd900]">{p.price.toFixed(2)}</p></div>)}</div>
