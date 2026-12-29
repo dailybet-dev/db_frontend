@@ -40,11 +40,14 @@ function Brand() {
 }
 
 export default function Sportsbook() {
-  const [pageMode, setPageMode] = useState<'home'|'football'|'casino'|'virtuals'>('home');
+  const [pageMode, setPageMode] = useState<'home'|'football'|'casino'|'virtuals'|'outrights'>('home');
   const [casinoCategory, setCasinoCategory] = useState('All games');
   const [virtualTab, setVirtualTab] = useState<'upcoming'|'live'|'results'>('upcoming');
   const [virtualMarket, setVirtualMarket] = useState('1X2');
   const [virtualLeague, setVirtualLeague] = useState('All Leagues');
+  const [outrightSport, setOutrightSport] = useState('Football');
+  const [outrightSearch, setOutrightSearch] = useState('');
+  const [outrightExpanded, setOutrightExpanded] = useState('UEFA Europa League');
   const [homeTab, setHomeTab] = useState<'featured'|'upcoming'|'live'|'outrights'>('featured');
   const [showEarlyPayout, setShowEarlyPayout] = useState(false);
   const [sport, setSport] = useState<string>('Football');
@@ -213,7 +216,7 @@ export default function Sportsbook() {
           {label:'Casino',icon:<Dices size={15}/>,count:'',click:()=>{setAuthMode(null);setPageMode('casino');setMobileMenu(false)}},
           {label:'Virtuals',icon:<Gamepad2 size={15}/>,count:'',click:()=>{setAuthMode(null);setPageMode('virtuals');setVirtualTab('upcoming');setMobileMenu(false)}},
           {label:'Popular',icon:<Flame size={15}/>,count:'10',click:()=>{chooseSport('Football');setFilter('all')}},
-          {label:'Outrights',icon:<Award size={15}/>,count:'4',click:()=>setNotice('Outright markets will appear when a live sportsbook feed is integrated.')}
+          {label:'Outrights',icon:<Award size={15}/>,count:'',click:()=>{setAuthMode(null);setPageMode('outrights');setOutrightSport('Football');setMobileMenu(false)}}
         ].map(item=><button key={item.label} onClick={item.click} className="flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-blue-50 transition hover:bg-white/10 sm:px-3"><span className="text-blue-200">{item.icon}</span><span>{item.label}</span>{item.count&&<span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-extrabold leading-none text-blue-100">{item.count}</span>}</button>)}
       </nav>
     </header>
@@ -277,7 +280,41 @@ export default function Sportsbook() {
             {authMode==='join'&&<p className="text-center text-[10px] text-slate-500">By creating an account you accept the <u>Terms and Conditions</u>.</p>}
           </form>
         </section> : <>
-        {pageMode==='virtuals' ? <div className="dailybet-virtuals space-y-3 pb-5">
+        {pageMode==='outrights' ? <div className="dailybet-outrights space-y-3 pb-5">
+          <section className="outrights-heading overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#f4f8ff] via-white to-[#edf4ff] px-4 py-4 sm:px-5">
+              <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-600 text-white shadow-md"><Award size={22}/></span><div><p className="text-[9px] font-black tracking-[1.8px] text-blue-600">DAILYBET SPORTSBOOK</p><h1 className="text-xl font-black text-slate-900 sm:text-2xl">Outright markets</h1><p className="mt-0.5 text-[10px] text-slate-500">Pick who will win the competition, not just the next match.</p></div></div>
+              <span className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-[10px] font-extrabold text-blue-800">SEASON WINNER MARKETS</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 px-3 py-3 sm:px-4">
+              {['Football','Basketball','Tennis','All sports'].map(item=><button key={item} onClick={()=>setOutrightSport(item)} className={'rounded-lg px-3 py-2 text-[10px] font-extrabold transition '+(outrightSport===item?'bg-[#1769e0] text-white':'bg-slate-100 text-slate-600 hover:bg-blue-50')}>{item}</button>)}
+              <div className="ml-auto flex min-w-[180px] flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 sm:max-w-[260px]"><Search size={14} className="text-slate-400"/><input value={outrightSearch} onChange={e=>setOutrightSearch(e.target.value)} placeholder="Search competitions…" className="w-full bg-transparent text-[10px] text-slate-800 outline-none"/></div>
+            </div>
+          </section>
+          <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_270px]">
+            <div className="space-y-3">
+              {[
+                {name:'UEFA Europa League',sport:'Football',region:'EUROPE',icon:'🏆'},
+                {name:'UEFA Conference League',sport:'Football',region:'EUROPE',icon:'🏆'},
+                {name:'English Premier League',sport:'Football',region:'ENGLAND',icon:'🏴'},
+                {name:'Spanish La Liga',sport:'Football',region:'SPAIN',icon:'🇪🇸'},
+                {name:'Italian Serie A',sport:'Football',region:'ITALY',icon:'🇮🇹'},
+                {name:'Basketball competitions',sport:'Basketball',region:'INTERNATIONAL',icon:'🏀'},
+                {name:'Tennis tournaments',sport:'Tennis',region:'INTERNATIONAL',icon:'🎾'}
+              ].filter(league=>(outrightSport==='All sports'||league.sport===outrightSport)&&league.name.toLowerCase().includes(outrightSearch.toLowerCase())).map(league=><section key={league.name} className="outright-league overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                <button onClick={()=>setOutrightExpanded(outrightExpanded===league.name?'':league.name)} className="flex w-full items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 text-left hover:bg-slate-50"><span className="flex min-w-0 items-center gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-blue-50 text-lg">{league.icon}</span><span className="min-w-0"><span className="block truncate text-xs font-black text-slate-900">{league.name}</span><span className="mt-0.5 block text-[9px] font-bold uppercase tracking-wide text-slate-400">{league.region} · {league.sport}</span></span></span><span className="flex items-center gap-2 text-[10px] font-bold text-slate-500">To Win Outright <ChevronDown size={15} className={outrightExpanded===league.name?'rotate-180 transition-transform':'transition-transform'}/></span></button>
+                {outrightExpanded===league.name&&<div className="p-3 sm:p-4"><div className="mb-2 flex items-center justify-between"><h2 className="text-[11px] font-black text-slate-800">To Win Outright</h2><span className="rounded-full bg-slate-100 px-2 py-1 text-[8px] font-black tracking-wide text-slate-500">ODDS VIA API</span></div>
+                  <div className="grid grid-cols-[minmax(0,1fr)_76px] gap-2 rounded-lg bg-slate-50 px-3 py-2 text-[9px] font-bold uppercase tracking-wide text-slate-500"><span>Participant</span><span className="text-center">Odds</span></div>
+                  {Array.from({length:4},(_,i)=><div key={i} className="grid grid-cols-[minmax(0,1fr)_76px] items-center gap-2 border-b border-slate-100 px-3 py-3 last:border-0"><span className="flex items-center gap-2"><span className="h-7 w-7 rounded-full bg-slate-100"/><span className="h-2 w-32 max-w-[65%] rounded bg-slate-100"/></span><span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-2 text-center text-[10px] font-black text-slate-400">—</span></div>)}
+                  <p className="mt-2 text-[9px] text-slate-400">Participants and prices will appear when the sportsbook outright feed is connected.</p>
+                </div>}
+              </section>)}
+              {![ 'Football','Basketball','Tennis','All sports'].includes(outrightSport)?null:null}
+              {['Football','Basketball','Tennis','All sports'].includes(outrightSport)&&![{name:'UEFA Europa League',sport:'Football'},{name:'UEFA Conference League',sport:'Football'},{name:'English Premier League',sport:'Football'},{name:'Spanish La Liga',sport:'Football'},{name:'Italian Serie A',sport:'Football'},{name:'Basketball competitions',sport:'Basketball'},{name:'Tennis tournaments',sport:'Tennis'}].some(x=>(outrightSport==='All sports'||x.sport===outrightSport)&&x.name.toLowerCase().includes(outrightSearch.toLowerCase()))&&<div className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center text-xs text-slate-500">No competitions match this search.</div>}
+            </div>
+            <aside className="outright-info h-fit rounded-xl border border-slate-200 bg-white p-4"><div className="flex items-center gap-2"><Trophy size={17} className="text-blue-600"/><h2 className="text-xs font-black text-slate-900">How outrights work</h2></div><p className="mt-2 text-[10px] leading-5 text-slate-500">An outright bet is a prediction about the final winner of a competition or tournament. Your selection stays open until the market is settled.</p><div className="mt-3 rounded-lg bg-blue-50 p-3 text-[9px] leading-4 text-blue-800"><b>Coming with the API</b><br/>Competition list, participants, market availability, prices and settlement status.</div><p className="mt-3 text-[9px] leading-4 text-slate-400">Odds shown here are intentionally blank until a verified sportsbook feed is connected. 18+ only. Play responsibly.</p></aside>
+          </div>
+        </div> : {pageMode==='virtuals' ? <div className="dailybet-virtuals space-y-3 pb-5">
           <section className="virtuals-heading overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div className="virtuals-heading__top flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
               <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-600 text-white shadow-md"><Gamepad2 size={22}/></span><div><p className="text-[9px] font-black tracking-[2px] text-blue-600">DAILYBET VIRTUAL SPORTS</p><h1 className="text-xl font-black text-slate-900 sm:text-2xl">Virtuals</h1><p className="mt-0.5 text-[10px] text-slate-500">Fast-paced simulated sports. New rounds throughout the day.</p></div></div>
