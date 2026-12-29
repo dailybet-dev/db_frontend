@@ -159,14 +159,17 @@ export default function Sportsbook() {
     setPicks(old => old.some(p=>p.key===key) ? old.filter(p=>p.key!==key) : [...old.filter(p=>p.matchId!==match.id), {key,matchId:match.id,selection:label,price:Number(value),home:match.home,away:match.away,league:match.region+' · '+match.league}]);
   }
   function chooseSport(name: string) {
+    setAuthMode(null);
     setPageMode('football');
     setSport(name); setFilter('all'); setSelectedLeague(''); setSelectedCountry(''); setMobileMenu(false);
   }
   function chooseLeague(name: string) {
+    setAuthMode(null);
     setPageMode('football');
     setSelectedLeague(name); setSelectedCountry(''); setSport('All'); setFilter('all'); setMobileMenu(false);
   }
   function chooseCountry(region: string) {
+    setAuthMode(null);
     setPageMode('football');
     setSelectedCountry(region); setSelectedLeague(''); setSport('All'); setFilter('all'); setMobileMenu(false);
   }
@@ -202,7 +205,7 @@ export default function Sportsbook() {
         <button aria-label="Home" title="Home" onClick={()=>{setPageMode('home');setAuthMode(null);setSport('Football');setFilter('all');setSelectedLeague('');setSelectedCountry('')}} className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl text-white transition hover:bg-white/10"><Home size={18}/></button>
         {[
           {label:'Football',icon:<Trophy size={15}/>,count:'24',click:()=>chooseSport('Football')},
-          {label:'Live',icon:<Activity size={15}/>,count:'8',click:()=>{setPageMode('football');setSport('All');setSelectedLeague('');setSelectedCountry('');setFilter('live');setMobileMenu(false)}},
+          {label:'Live',icon:<Activity size={15}/>,count:'8',click:()=>{setAuthMode(null);setPageMode('football');setSport('All');setSelectedLeague('');setSelectedCountry('');setFilter('live');setMobileMenu(false)}},
           {label:'Casino',icon:<Dices size={15}/>,count:'12',click:()=>setNotice('Casino games will be available when an approved casino provider is connected.')},
           {label:'Virtuals',icon:<Gamepad2 size={15}/>,count:'6',click:()=>setNotice('Virtual games will be available when an approved virtual sports provider is connected.')},
           {label:'Popular',icon:<Flame size={15}/>,count:'10',click:()=>{chooseSport('Football');setFilter('all')}},
