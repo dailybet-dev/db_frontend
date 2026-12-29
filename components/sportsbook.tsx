@@ -40,6 +40,8 @@ function Brand() {
 }
 
 export default function Sportsbook() {
+  const [pageMode, setPageMode] = useState<'home'|'football'>('home');
+  const [homeTab, setHomeTab] = useState<'featured'|'upcoming'|'live'>('featured');
   const [sport, setSport] = useState<string>('Football');
   const [selectedLeague, setSelectedLeague] = useState('');
   const [selectedCountry, setSelectedCountry] = useState('');
@@ -156,12 +158,15 @@ export default function Sportsbook() {
     setPicks(old => old.some(p=>p.key===key) ? old.filter(p=>p.key!==key) : [...old.filter(p=>p.matchId!==match.id), {key,matchId:match.id,selection:label,price:Number(value),home:match.home,away:match.away,league:match.region+' · '+match.league}]);
   }
   function chooseSport(name: string) {
+    setPageMode('football');
     setSport(name); setFilter('all'); setSelectedLeague(''); setSelectedCountry(''); setMobileMenu(false);
   }
   function chooseLeague(name: string) {
+    setPageMode('football');
     setSelectedLeague(name); setSelectedCountry(''); setSport('All'); setFilter('all'); setMobileMenu(false);
   }
   function chooseCountry(region: string) {
+    setPageMode('football');
     setSelectedCountry(region); setSelectedLeague(''); setSport('All'); setFilter('all'); setMobileMenu(false);
   }
 
@@ -193,10 +198,10 @@ export default function Sportsbook() {
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2"><button onClick={()=>setAuthMode('login')} className="rounded-full border border-white/25 bg-white/[.06] px-3 py-2 text-[11px] font-extrabold tracking-wide text-white shadow-sm transition hover:border-white/50 hover:bg-white/10 sm:px-4 sm:text-sm">Log in</button><button onClick={()=>setAuthMode('join')} className="rounded-full bg-gradient-to-r from-[#2d7df0] to-[#1769e0] px-3.5 py-2 text-[11px] font-black tracking-wide text-white shadow-[0_4px_12px_rgba(23,105,224,.35)] ring-1 ring-white/10 transition hover:brightness-110 sm:px-5 sm:text-sm">Join now <span className="ml-0.5 hidden xs:inline">↗</span></button><button onClick={()=>setAccountDrawerOpen(true)} aria-label="Open account options" title="Account" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white/20"><UserRound size={18}/></button></div>
       </div>
       <nav aria-label="Main navigation" className="flex h-12 items-center gap-1 overflow-x-auto border-t border-white/10 bg-[#091f50] px-3 text-xs font-bold sm:gap-2 sm:px-6">
-        <button aria-label="Home" title="Home" onClick={()=>{chooseSport('Football');setFilter('all')}} className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl text-white transition hover:bg-white/10"><Home size={18}/></button>
+        <button aria-label="Home" title="Home" onClick={()=>{setPageMode('home');setAuthMode(null);setSport('Football');setFilter('all');setSelectedLeague('');setSelectedCountry('')}} className="flex h-9 w-10 shrink-0 items-center justify-center rounded-xl text-white transition hover:bg-white/10"><Home size={18}/></button>
         {[
           {label:'Sports',icon:<Trophy size={15}/>,count:'24',click:()=>chooseSport('Football')},
-          {label:'Live',icon:<Activity size={15}/>,count:'8',click:()=>{setSport('All');setSelectedLeague('');setSelectedCountry('');setFilter('live');setMobileMenu(false)}},
+          {label:'Live',icon:<Activity size={15}/>,count:'8',click:()=>{setPageMode('football');setSport('All');setSelectedLeague('');setSelectedCountry('');setFilter('live');setMobileMenu(false)}},
           {label:'Casino',icon:<Dices size={15}/>,count:'12',click:()=>setNotice('Casino games will be available when an approved casino provider is connected.')},
           {label:'Virtuals',icon:<Gamepad2 size={15}/>,count:'6',click:()=>setNotice('Virtual games will be available when an approved virtual sports provider is connected.')},
           {label:'Popular',icon:<Flame size={15}/>,count:'10',click:()=>{chooseSport('Football');setFilter('all')}},
@@ -264,6 +269,52 @@ export default function Sportsbook() {
             {authMode==='join'&&<p className="text-center text-[10px] text-slate-500">By creating an account you accept the <u>Terms and Conditions</u>.</p>}
           </form>
         </section> : <>
+        {pageMode==='home' ? <div className="space-y-4 pb-4">
+          <section className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#071b49] via-[#103d83] to-[#1769e0] px-5 py-6 text-white shadow-lg sm:px-7 sm:py-8">
+            <div className="absolute -right-12 -top-20 -z-10 h-64 w-64 rounded-full border-[34px] border-white/[.07]"/>
+            <div className="absolute bottom-[-90px] right-[22%] -z-10 h-48 w-48 rounded-full bg-cyan-300/10 blur-2xl"/>
+            <div className="max-w-2xl">
+              <p className="text-[10px] font-black tracking-[2.5px] text-blue-200">WELCOME TO DAILYBET</p>
+              <h1 className="mt-2 text-2xl font-black leading-tight tracking-tight sm:text-3xl">Every game. Every moment.</h1>
+              <p className="mt-2 max-w-lg text-xs leading-5 text-blue-100 sm:text-sm">Your home for match-day action. Explore featured fixtures, follow live games and build your betslip.</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <button onClick={()=>chooseSport('Football')} className="rounded-lg bg-white px-4 py-2.5 text-xs font-black text-[#0b2b65] shadow-sm transition hover:bg-blue-50">Explore football <ArrowDown size={14} className="ml-1 inline -rotate-90"/></button>
+                <button onClick={()=>{setPageMode('football');setSport('All');setFilter('live')}} className="rounded-lg border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-white/20"><Activity size={14} className="mr-1.5 inline"/>View live action</button>
+              </div>
+            </div>
+            <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {[{eyebrow:'MATCH DAY',title:'Featured fixtures',sub:'Explore selected matches',icon:<Trophy size={19}/>},{eyebrow:'IN PLAY',title:'Live centre',sub:'Follow games in progress',icon:<Activity size={19}/>},{eyebrow:'YOUR PICKS',title:'Build a betslip',sub:'Add odds as you browse',icon:<Ticket size={19}/>}].map((item,i)=><button key={item.title} onClick={()=>i===1?(setPageMode('football'),setSport('All'),setFilter('live')):i===2?setSlipOpen(true):chooseSport('Football')} className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.09] p-3 text-left backdrop-blur-sm transition hover:bg-white/[.16]"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-blue-100">{item.icon}</span><span className="min-w-0"><span className="block text-[9px] font-black tracking-[1.4px] text-blue-200">{item.eyebrow}</span><span className="mt-0.5 block text-xs font-extrabold">{item.title}</span><span className="mt-0.5 block text-[10px] text-blue-100/75">{item.sub}</span></span></button>)}
+            </div>
+          </section>
+
+          <section aria-label="DailyBet promotions" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <article className="relative overflow-hidden rounded-xl border border-blue-100 bg-gradient-to-br from-[#eaf2ff] to-white p-4 dark:border-slate-700"><span className="text-[9px] font-black tracking-[1.5px] text-[#1769e0]">DAILYBET FEATURE</span><h2 className="mt-2 text-base font-black text-[#102b5d]">Big match energy</h2><p className="mt-1 text-[11px] leading-4 text-slate-600">Discover the fixtures everyone is talking about.</p><button onClick={()=>chooseSport('Football')} className="mt-3 text-[10px] font-black text-[#1769e0]">Explore matches <span aria-hidden="true">→</span></button><Trophy className="absolute bottom-3 right-3 text-[#1769e0]/15" size={54}/></article>
+            <article className="relative overflow-hidden rounded-xl border border-cyan-100 bg-gradient-to-br from-[#e8fbff] to-white p-4"><span className="text-[9px] font-black tracking-[1.5px] text-cyan-800">LIVE CENTRE</span><h2 className="mt-2 text-base font-black text-[#10384b]">Stay in the action</h2><p className="mt-1 text-[11px] leading-4 text-slate-600">Jump into the games currently in progress.</p><button onClick={()=>{setPageMode('football');setSport('All');setFilter('live')}} className="mt-3 text-[10px] font-black text-cyan-800">See live games <span aria-hidden="true">→</span></button><Zap className="absolute bottom-3 right-3 text-cyan-700/15" size={54}/></article>
+            <article className="relative overflow-hidden rounded-xl border border-emerald-100 bg-gradient-to-br from-[#eaf8ef] to-white p-4"><span className="text-[9px] font-black tracking-[1.5px] text-emerald-800">PLAY SMART</span><h2 className="mt-2 text-base font-black text-[#17442c]">Your game, your call</h2><p className="mt-1 text-[11px] leading-4 text-slate-600">Set a budget and keep betting entertainment.</p><button onClick={()=>setNotice('Set a budget before playing. Only stake what you can afford to lose.')} className="mt-3 text-[10px] font-black text-emerald-800">Responsible play <span aria-hidden="true">→</span></button><ShieldCheck className="absolute bottom-3 right-3 text-emerald-700/15" size={54}/></article>
+          </section>
+
+          <section className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <div className="mb-3 flex items-center justify-between gap-3"><div><h2 className="text-sm font-black text-slate-900">Popular competitions</h2><p className="mt-1 text-[10px] text-slate-500">Go straight to a league</p></div><button onClick={()=>chooseSport('Football')} className="text-[10px] font-extrabold text-[#1769e0]">All football →</button></div>
+            <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">{[{name:'Premier League',flag:'🏴'},{name:'La Liga',flag:'🇪🇸'},{name:'Serie A',flag:'🇮🇹'},{name:'Champions League',flag:'🇪🇺'},{name:'NBA',flag:'🏀'},{name:'ATP Tennis',flag:'🎾'}].map(l=><button key={l.name} onClick={()=>{setPageMode('football');setSport(l.name==='NBA'?'Basketball':l.name==='ATP Tennis'?'Tennis':'All');setSelectedLeague(l.name==='ATP Tennis'?'ATP Singles':l.name);setSelectedCountry('');setFilter('all')}} className="flex min-w-[130px] items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-left transition hover:border-blue-300 hover:bg-blue-50"><span className="text-lg">{l.flag}</span><span className="text-[10px] font-extrabold text-slate-700">{l.name}</span></button>)}</div>
+          </section>
+
+          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3"><div><h2 className="text-sm font-black text-slate-900">Matches to watch</h2><p className="mt-1 text-[10px] text-slate-500">A quick look at featured fixtures</p></div><div className="flex rounded-lg bg-slate-100 p-1">{(['featured','upcoming','live'] as const).map(tab=><button key={tab} onClick={()=>setHomeTab(tab)} className={'rounded-md px-3 py-1.5 text-[10px] font-extrabold capitalize transition '+(homeTab===tab?'bg-white text-[#1769e0] shadow-sm':'text-slate-500 hover:text-slate-800')}>{tab}</button>)}</div></div>
+            {(homeTab==='live'?matches.filter(m=>m.live):homeTab==='upcoming'?matches.filter(m=>!m.live):matches.filter(m=>m.sport==='Football')).slice(0,4).map(m=><article key={m.id} className="border-b border-slate-100 px-3 py-3 last:border-0 sm:px-4"><div className="mb-2 flex items-center justify-between gap-2"><span className="text-[9px] font-bold text-slate-500">{m.region} · {m.league}</span><span className={'text-[9px] font-black '+(m.live?'text-rose-500':'text-slate-400')}>{m.live?'● LIVE':m.start}</span></div><div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(180px,.85fr)]"><div className="flex items-center justify-between gap-3 text-xs font-extrabold text-slate-800 sm:justify-start"><span>{m.home}</span><span className="text-[9px] font-bold text-slate-400">VS</span><span>{m.away}</span></div><div className="grid grid-cols-3 gap-1.5">{m.odds.map((odd,i)=><button key={i} disabled={odd==='—'} onClick={()=>togglePick(m,['1','X','2'][i],odd)} className={'rounded-md border px-2 py-2 text-center text-[10px] font-black transition '+(picks.some(p=>p.key===m.id+'-'+['1','X','2'][i])?'border-[#1769e0] bg-[#1769e0] text-white':'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50')}>{['1','X','2'][i]} <span className="ml-1">{odd}</span></button>)}</div></div></article>)}
+            <div className="bg-slate-50 px-4 py-2.5 text-right"><button onClick={()=>chooseSport('Football')} className="text-[10px] font-black text-[#1769e0]">View all fixtures →</button></div>
+          </section>
+
+          <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><div className="flex items-center justify-between"><div><h2 className="text-sm font-black text-slate-900">Live now</h2><p className="mt-1 text-[10px] text-slate-500">Follow games in progress</p></div><span className="rounded-full bg-rose-50 px-2 py-1 text-[9px] font-black text-rose-600">LIVE</span></div><div className="mt-3 space-y-2">{matches.filter(m=>m.live).slice(0,3).map(m=><button key={m.id} onClick={()=>{setPageMode('football');setSport('All');setFilter('live')}} className="flex w-full items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-left"><span className="min-w-0 truncate text-[10px] font-bold text-slate-700">{m.home} <span className="text-slate-400">vs</span> {m.away}</span><span className="shrink-0 text-[9px] font-black text-rose-500">LIVE</span></button>)}</div></article>
+            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><div className="flex items-center justify-between"><div><h2 className="text-sm font-black text-slate-900">Explore sports</h2><p className="mt-1 text-[10px] text-slate-500">Choose your favourite game</p></div><Trophy size={20} className="text-[#1769e0]"/></div><div className="mt-3 grid grid-cols-2 gap-2">{[{name:'Football',icon:'⚽'},{name:'Basketball',icon:'🏀'},{name:'eFootball',icon:'🎮'},{name:'Tennis',icon:'🎾'}].map(s=><button key={s.name} onClick={()=>chooseSport(s.name)} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-left text-[10px] font-extrabold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50"><span className="text-base">{s.icon}</span>{s.name}</button>)}</div></article>
+          </section>
+
+          <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between"><div><h2 className="text-sm font-black text-slate-900">Games & entertainment</h2><p className="mt-1 text-[10px] text-slate-500">More ways to explore DailyBet</p></div><Gamepad2 size={21} className="text-[#1769e0]"/></div>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{[{name:'Casino',desc:'Table and slot games',icon:'🎰'},{name:'Live casino',desc:'Live-hosted tables',icon:'🎲'},{name:'Virtual sports',desc:'Simulated fixtures',icon:'🏁'},{name:'Crash games',desc:'Fast-paced games',icon:'🚀'}].map(g=><button key={g.name} onClick={()=>setNotice(g.name+' will be available when an approved game provider is connected.')} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-left transition hover:border-blue-300 hover:bg-blue-50"><span className="text-2xl">{g.icon}</span><span className="mt-2 block text-[11px] font-black capitalize text-slate-800">{g.name}</span><span className="mt-1 block text-[9px] text-slate-500">{g.desc}</span></button>)}</div>
+          </section>
+          <p className="rounded-lg border border-blue-100 bg-blue-50/70 p-3 text-[10px] leading-4 text-slate-500"><b className="text-slate-700">Preview environment.</b> Fixtures and prices shown here are illustrative sample data, not live odds. Betting, casino and game-provider services are not connected yet. 18+ only. Play responsibly.</p>
+        </div> : <>
         <nav className="mb-3 flex gap-1.5 overflow-x-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">{sports.map(s=><button key={s.name} onClick={()=>chooseSport(s.name)} className={'shrink-0 rounded-lg px-3 py-2.5 text-xs font-extrabold transition sm:flex-1 sm:px-2 '+((sport===s.name||(s.name==='Live'&&filter==='live'))?'bg-[#1769e0] text-white':'text-slate-500 hover:bg-slate-100')}><span className="mr-1.5">{s.icon}</span>{s.name}</button>)}</nav>
         <section className="relative mb-3 overflow-hidden rounded-xl bg-gradient-to-r from-[#071b49] via-[#103e8d] to-[#1769e0] px-4 py-5 text-white sm:px-6 sm:py-6"><div className="absolute -right-6 -top-20 h-56 w-56 rounded-full border-[24px] border-white/[.06]"/><div className="relative z-10 flex items-center justify-between gap-3"><div><p className="text-[9px] font-black tracking-[2px] text-blue-200 sm:text-[10px]">WELCOME TO DAILYBET</p><h1 className="mt-2 text-[21px] font-black tracking-tight sm:text-[27px]">Every match. Every moment.</h1><p className="mt-1.5 max-w-sm text-[11px] leading-5 text-blue-100 sm:text-xs">Follow the action, explore markets and build your bet slip.</p></div><div className="hidden rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-[11px] font-extrabold sm:block"><ShieldCheck className="mr-1.5 inline" size={15}/>DAILYBET</div></div></section>
         <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_4px_18px_rgba(7,27,73,.04)]">
@@ -276,6 +327,7 @@ export default function Sportsbook() {
           </div>)}
         </section>
         <div className="mt-3 flex items-start gap-2 rounded-lg border border-blue-100 bg-blue-50/70 p-3 text-[10px] leading-4 text-slate-500"><CircleHelp size={15} className="mt-0.5 shrink-0 text-[#1769e0]"/><p><b className="text-slate-700">Preview environment.</b> Fixtures and prices are illustrative, not live. Real-time odds and bet placement are disabled until approved sportsbook infrastructure is connected.</p></div>
+        </>}
         </>}
       </main>
 
