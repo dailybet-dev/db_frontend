@@ -206,3 +206,27 @@ html.dailybet-dark .dailybet-virtuals .bg-slate-50,
 html.dailybet-dark .dailybet-virtuals .bg-slate-50\/70,
 html.dailybet-dark .dailybet-virtuals .bg-slate-100{background:#252f33!important}
 html.dailybet-dark .dailybet-virtuals .bg-blue-50{background:#263b52!important}
+
+
+/* Outright competition lobby. */
+.dailybet-outrights .outrights-heading{background:#fff}
+.dailybet-outrights .outright-league{transition:border-color .18s ease,box-shadow .18s ease}
+.dailybet-outrights .outright-league:hover{border-color:#c6d8f4;box-shadow:0 5px 18px rgba(23,105,224,.06)}
+html.dailybet-dark .dailybet-outrights .outrights-heading,
+html.dailybet-dark .dailybet-outrights .outright-league,
+html.dailybet-dark .dailybet-outrights .outright-info{background:#20292d!important;border-color:#39464c!important}
+html.dailybet-dark .dailybet-outrights .outrights-heading>div:first-child{background:linear-gradient(105deg,#202d3a,#20292d 65%,#263542)!important}
+html.dailybet-dark .dailybet-outrights .outright-league>button{border-color:#39464c!important}
+html.dailybet-dark .dailybet-outrights .outright-league>button:hover{background:#252f33!important}
+html.dailybet-dark .dailybet-outrights .bg-slate-50,
+html.dailybet-dark .dailybet-outrights .bg-slate-100{background:#252f33!important}
+html.dailybet-dark .dailybet-outrights .bg-blue-50{background:#263b52!important}
+html.dailybet-dark .dailybet-outrights .text-slate-900,
+html.dailybet-dark .dailybet-outrights .text-slate-800,
+html.dailybet-dark .dailybet-outrights .text-slate-700,
+html.dailybet-dark .dailybet-outrights .text-slate-600{color:#dce5e9!important}
+html.dailybet-dark .dailybet-outrights .text-slate-500,
+html.dailybet-dark .dailybet-outrights .text-slate-400{color:#aab8bf!important}
+html.dailybet-dark .dailybet-outrights .border-slate-100,
+html.dailybet-dark .dailybet-outrights .border-slate-200{border-color:#39464c!important}
+html.dailybet-dark .dailybet-outrights input{background:transparent!important;color:#edf2f4!important}
