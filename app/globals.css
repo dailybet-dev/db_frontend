@@ -46,3 +46,43 @@ html.dailybet-dark .share-booking-modal a:hover,html.dailybet-dark .share-bookin
 
 html.dailybet-dark main input,html.dailybet-dark main select{background-color:#171c1e!important;color:#edf2f4!important;border-color:#465258!important}
 html.dailybet-dark main input::placeholder{color:#9aa8af!important}
+
+/* Dark-mode contrast refinements for account forms and sportsbook panels. */
+html.dailybet-dark .text-slate-900{color:#edf2f4!important}
+html.dailybet-dark .text-slate-300{color:#87969e!important}
+html.dailybet-dark .text-slate-200{color:#b9c5ca!important}
+
+/* Keep the left league/country navigation from retaining pale light-theme tiles. */
+html.dailybet-dark aside .bg-white{background-color:#20292d!important}
+html.dailybet-dark aside [class~="bg-slate-50"],
+html.dailybet-dark aside [class~="bg-slate-100"]{background-color:#293337!important}
+html.dailybet-dark aside [class~="bg-blue-50"]{background-color:#183452!important}
+html.dailybet-dark aside [class~="bg-emerald-50/70"]{background-color:#18352d!important}
+html.dailybet-dark aside .text-emerald-800{color:#a8d8bc!important}
+html.dailybet-dark aside .text-emerald-800\/70{color:#91bca4!important}
+
+/* The center match list uses custom pale backgrounds rather than Tailwind slate tokens. */
+html.dailybet-dark main [class~="bg-[#f8f9fc]"],
+html.dailybet-dark main [class~="bg-[#f5f7fb]"]{background-color:#252f33!important}
+html.dailybet-dark main [class~="bg-blue-100"]{background-color:#243c56!important}
+html.dailybet-dark main [class~="bg-slate-100"]{background-color:#303b40!important}
+html.dailybet-dark main [class~="border-slate-100"],
+html.dailybet-dark main [class~="border-slate-200"],
+html.dailybet-dark main [class~="border-slate-300"]{border-color:#3b484e!important}
+html.dailybet-dark main .text-slate-900,
+html.dailybet-dark main .text-slate-800{color:#edf2f4!important}
+html.dailybet-dark main .text-slate-700,
+html.dailybet-dark main .text-slate-600{color:#d5dfe3!important}
+
+/* Login and registration fields, labels, helper copy, and country prefix. */
+html.dailybet-dark main form{color:#edf2f4!important}
+html.dailybet-dark main form label{color:#dce5e9!important}
+html.dailybet-dark main form p{color:#aebbc1}
+html.dailybet-dark main form input,
+html.dailybet-dark main form select{background-color:#171e21!important;color:#f1f5f7!important;border-color:#46545b!important}
+html.dailybet-dark main form input::placeholder{color:#91a0a7!important}
+html.dailybet-dark main form input[type="checkbox"]{accent-color:#3985ef}
+html.dailybet-dark main form [class~="bg-slate-50"]{background-color:#293337!important}
+html.dailybet-dark main form [class~="border-slate-200"],
+html.dailybet-dark main form [class~="border-slate-300"]{border-color:#46545b!important}
+
