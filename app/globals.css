@@ -110,3 +110,27 @@ html.dailybet-dark .dailybet-home .border-blue-100,
 html.dailybet-dark .dailybet-home .border-cyan-100,
 html.dailybet-dark .dailybet-home .border-emerald-100{border-color:#40515a!important}
 
+/* Remove residual light-theme highlights from the sportsbook's left navigation. */
+html.dailybet-dark aside [class*="bg-slate-50/80"],
+html.dailybet-dark aside [class*="bg-slate-50/"],
+html.dailybet-dark aside [class~="bg-slate-50"] {
+  background-color:#293337!important;
+}
+html.dailybet-dark aside section > button[class*="bg-slate-50"] {
+  background-color:#252f33!important;
+  color:#dce5e9!important;
+}
+html.dailybet-dark aside section > button[class*="bg-slate-50"] span {
+  color:#c2cdd2;
+}
+html.dailybet-dark aside button[class*="bg-slate-50/80"]:hover,
+html.dailybet-dark aside button[class*="hover:bg-slate-50"]:hover {
+  background-color:#344147!important;
+}
+html.dailybet-dark aside button [class*="bg-white"] {
+  background-color:#20292d!important;
+  border-color:#3a484e!important;
+}
+html.dailybet-dark aside button [class*="bg-slate-100"] {
+  background-color:#354146!important;
+}
