@@ -60,7 +60,7 @@ export default function Sportsbook() {
     const source = picks.map(p => `${p.matchId}:${p.selection}:${p.price}`).join('|');
     let hash = 0;
     for (let i = 0; i < source.length; i++) hash = ((hash << 5) - hash + source.charCodeAt(i)) | 0;
-    return 'DB-' + Math.abs(hash).toString(36).toUpperCase().padStart(5, '0').slice(0, 7);
+    return Math.abs(hash).toString(36).toUpperCase().padStart(7, '0').slice(-7);
   }, [picks]);
 
   useEffect(() => {
