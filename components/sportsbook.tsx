@@ -433,7 +433,7 @@ export default function Sportsbook() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="text-[14px] font-extrabold leading-5 text-slate-900">{promo.title}</div>
-                  <button onClick={()=>setNotice(promo.detail)} className="mt-0.5 block text-[9px] font-semibold leading-3 text-black">Read More</button>
+                  
                 </div>
               </div>)}
             </div>
@@ -524,7 +524,7 @@ export default function Sportsbook() {
     <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden">
       <section aria-live="polite" className="border-t border-blue-300/20 bg-[#0b2458] px-3 pb-2 pt-2 text-white shadow-[0_-6px_24px_rgba(7,27,73,.25)]">
         <div className="flex items-center justify-between gap-3">
-          {picks.length===0 ? <p className="text-[11px] font-extrabold leading-4">Add legs for up to a 125% Win Bonus</p> : <div className="grid min-w-0 flex-1 grid-cols-2 gap-3 text-[10px] leading-4"><p className="min-w-0"><span className="block text-blue-100/75">Odds:</span><strong className="text-[12px] font-black tabular-nums">{combined.toFixed(2)}</strong></p><p className="min-w-0"><span className="block text-blue-100/75">Win Bonus:</span><strong className="text-[12px] font-black tabular-nums">UGX {winBonusAmount.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></p></div>}
+          {picks.length===0 ? <p className="text-[11px] font-extrabold leading-4">Add legs for up to a 125% Win Bonus</p> : <div className="grid min-w-0 flex-1 grid-cols-2 items-center gap-2 text-[10px] leading-4"><p className="flex min-w-0 items-baseline gap-1 whitespace-nowrap"><span className="shrink-0 text-blue-100/75">Odds:</span><strong className="min-w-0 text-[12px] font-black tabular-nums">{combined.toFixed(2)}</strong></p><p className="flex min-w-0 items-baseline gap-1 whitespace-nowrap"><span className="shrink-0 text-blue-100/75">Win Bonus:</span><strong className="min-w-0 text-[11px] font-black tabular-nums">UGX {winBonusAmount.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></p></div>}
         </div>
       </section>
       <nav aria-label="Mobile navigation" className="flex justify-around border-t border-white/10 bg-[#071b49]/95 px-1 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_28px_rgba(7,27,73,.32)] backdrop-blur-xl">
