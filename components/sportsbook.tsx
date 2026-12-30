@@ -427,11 +427,13 @@ export default function Sportsbook() {
                 {title:'15% Casino Cashback',icon:Handshake,detail:'Explore the DailyBet casino cashback offer. Eligibility, qualifying games and terms will be published with the approved promotion.'},
                 {title:'1250% Win Bonus',icon:Calculator,detail:'Discover the DailyBet welcome bonus. Bonus eligibility, qualifying deposits, wagering requirements and terms will be published with the approved promotion.'},
                 {title:'Biggest Aviator Max Win',icon:Plane,detail:'Explore Aviator and its maximum-win feature. Game availability and provider terms will be shown when the approved game provider is connected.'}
-              ].map(promo=><div key={promo.title} className="flex min-h-[52px] items-start gap-3 py-2.5">
-                <promo.icon size={23} strokeWidth={1.8} className="mt-0.5 shrink-0 text-[#1769e0]"/>
+              ].map(promo=><div key={promo.title} className="flex min-h-[58px] items-center gap-3 py-2.5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#dceaff]">
+                  <promo.icon size={22} strokeWidth={2.1} className="text-black"/>
+                </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[11px] font-semibold leading-4 text-slate-700">{promo.title}</div>
-                  <button onClick={()=>setNotice(promo.detail)} className="mt-1 block text-[10px] font-bold leading-3 text-[#1769e0]">Read More</button>
+                  <div className="text-[14px] font-extrabold leading-5 text-slate-900">{promo.title}</div>
+                  <button onClick={()=>setNotice(promo.detail)} className="mt-0.5 block text-[9px] font-semibold leading-3 text-black">Read More</button>
                 </div>
               </div>)}
             </div>
