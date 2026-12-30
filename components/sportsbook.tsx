@@ -545,7 +545,7 @@ export default function Sportsbook() {
         </div>
       </section>
     </div>}
-    {shareModalOpen&&<div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/65 px-4 py-6" onClick={e=>{if(e.target===e.currentTarget)setShareModalOpen(false)}}>
+    {shareModalOpen&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/65 px-4 py-6" onClick={e=>{if(e.target===e.currentTarget)setShareModalOpen(false)}}>
       <section role="dialog" aria-modal="true" aria-labelledby="share-betslip-title" className="share-booking-modal relative w-full max-w-[420px] rounded-2xl border border-slate-200 bg-white px-5 pb-6 pt-4 text-slate-900 shadow-2xl">
         <div className="flex items-center justify-between">
           <h2 id="share-betslip-title" className="text-base font-extrabold">Share Your Betslip</h2>
