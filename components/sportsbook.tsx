@@ -492,13 +492,13 @@ export default function Sportsbook() {
         </>}
       </main>
 
-      <aside className="hidden max-h-[calc(100vh-140px)] space-y-3 overflow-y-auto overscroll-y-contain touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:block">        <section className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+      <aside className="hidden max-h-[calc(100vh-140px)] space-y-3 overflow-y-auto overscroll-y-contain touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:block">        {picks.length===0&&<section className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
           <label htmlFor="booking-code" className="mb-2 flex items-center gap-2 text-[10px] font-black tracking-wide text-slate-600"><Search size={14}/>BOOKING CODE SEARCH</label>
           <div className="flex flex-col gap-2">
             <input id="booking-code" value={bookingCode} onChange={e=>setBookingCode(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')loadBetslip()}} placeholder="Enter booking code" className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs outline-none focus:border-blue-400 focus:outline-none focus:ring-0"/>
             <button onClick={loadBetslip} className="w-full rounded-lg bg-[#1769e0] px-3 py-2.5 text-[11px] font-extrabold text-white transition hover:bg-[#0d54bd]">Load Betslip</button>
           </div>
-        </section>
+        </section>}
 {slip}</aside>
     </div>
 
@@ -526,13 +526,13 @@ export default function Sportsbook() {
           <button onClick={()=>setSlipOpen(false)} aria-label="Close betslip" className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"><X size={20}/></button>
         </header>
         <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 pb-[max(18px,env(safe-area-inset-bottom))]">
-          <section className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+          {picks.length===0&&<section className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
             <label htmlFor="mobile-booking-code" className="mb-2 flex items-center gap-2 text-[10px] font-black tracking-wide text-slate-600"><Search size={14}/>BOOKING CODE SEARCH</label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input id="mobile-booking-code" value={bookingCode} onChange={e=>setBookingCode(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')loadBetslip()}} placeholder="Enter booking code" className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-3 text-xs text-slate-900 outline-none focus:border-blue-400"/>
               <button onClick={loadBetslip} className="rounded-lg bg-[#1769e0] px-4 py-3 text-[11px] font-extrabold text-white transition hover:bg-[#0d54bd] sm:min-w-[120px]">Load Betslip</button>
             </div>
-          </section>
+          </section>}
           {slip}
         </div>
       </section>
