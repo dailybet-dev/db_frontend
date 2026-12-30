@@ -505,7 +505,25 @@ export default function Sportsbook() {
     </div>
 
     {showBackToTop && <button onClick={()=>{mainRef.current?.scrollTo({top:0,behavior:"smooth"});window.scrollTo({top:0,behavior:"smooth"});}} className="fixed bottom-24 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#173a78] bg-[#071b49] px-4 py-3 text-xs font-extrabold text-white shadow-[0_8px_24px_rgba(7,27,73,.3)] transition hover:border-[#2d7df0] hover:bg-[#103e8d] lg:bottom-6" aria-label="Back to top"><ArrowDown size={14} className="rotate-180"/>Back to top</button>}
-    {slipOpen&&<div className="fixed inset-0 z-50 flex items-end justify-center bg-[#071b49]/55 sm:items-center lg:hidden" onClick={e=>{if(e.target===e.currentTarget)setSlipOpen(false)}}><div className="max-h-[88vh] w-full overflow-y-auto rounded-t-2xl bg-white p-3 pb-[max(16px,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-md sm:rounded-2xl">{slip}</div></div>}
+    {slipOpen&&<div className="fixed inset-0 z-[90] lg:hidden" role="dialog" aria-modal="true" aria-label="Betslip">
+      <button aria-label="Close betslip" onClick={()=>setSlipOpen(false)} className="absolute inset-0 h-full w-full bg-[#071b49]/65 backdrop-blur-[2px]"/>
+      <section className="absolute inset-0 flex h-[100dvh] w-full flex-col overflow-hidden bg-slate-50 text-slate-900 shadow-2xl transition-transform duration-300 ease-out">
+        <header className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-[#071b49] px-4 py-3.5 text-white">
+          <div className="flex items-center gap-2.5"><Ticket size={19}/><div><h2 className="text-sm font-black">Betslip</h2><p className="text-[10px] text-blue-100/70">{picks.length} {picks.length===1?'selection':'selections'}</p></div></div>
+          <button onClick={()=>setSlipOpen(false)} aria-label="Close betslip" className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"><X size={20}/></button>
+        </header>
+        <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 pb-[max(18px,env(safe-area-inset-bottom))]">
+          <section className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+            <label htmlFor="mobile-booking-code" className="mb-2 flex items-center gap-2 text-[10px] font-black tracking-wide text-slate-600"><Search size={14}/>BOOKING CODE SEARCH</label>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input id="mobile-booking-code" value={bookingCode} onChange={e=>setBookingCode(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')loadBetslip()}} placeholder="Enter booking code" className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-3 text-xs text-slate-900 outline-none focus:border-blue-400"/>
+              <button onClick={loadBetslip} className="rounded-lg bg-[#1769e0] px-4 py-3 text-[11px] font-extrabold text-white transition hover:bg-[#0d54bd] sm:min-w-[120px]">Load Betslip</button>
+            </div>
+          </section>
+          {slip}
+        </div>
+      </section>
+    </div>}
     {shareModalOpen&&<div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/65 px-4 py-6" onClick={e=>{if(e.target===e.currentTarget)setShareModalOpen(false)}}>
       <section role="dialog" aria-modal="true" aria-labelledby="share-betslip-title" className="share-booking-modal relative w-full max-w-[420px] rounded-2xl border border-slate-200 bg-white px-5 pb-6 pt-4 text-slate-900 shadow-2xl">
         <div className="flex items-center justify-between">
