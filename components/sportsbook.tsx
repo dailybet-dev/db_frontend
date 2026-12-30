@@ -413,23 +413,20 @@ export default function Sportsbook() {
 
           <div className="flex items-start gap-2 rounded-lg border border-blue-100 bg-blue-50/70 p-3 text-[10px] leading-4 text-slate-500"><ShieldCheck size={15} className="mt-0.5 shrink-0 text-[#1769e0]"/><p><b className="text-slate-700">Casino catalogue preview.</b> Game cards and categories are design placeholders. Real games, artwork, availability and launch links will be supplied by the approved casino sportsbook APIs. 18+ only. Play responsibly.</p></div>
         </div> : pageMode==='home' ? <div className="dailybet-home space-y-4 pb-4">
-          <details open className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-gradient-to-r from-[#071b49] to-[#123e82] px-4 py-4 text-white [&::-webkit-details-marker]:hidden">
-              <span><span className="block text-[9px] font-black tracking-[1.8px] text-blue-200">WELCOME TO DAILYBET</span><span className="mt-1 block text-base font-black sm:text-lg">Join Africa's Betting Giant</span></span>
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 transition-transform group-open:rotate-180"><ChevronDown size={18}/></span>
+          <details open className="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+            <summary className="flex min-h-0 cursor-pointer list-none items-center justify-between gap-2 bg-[#071b49] px-3 py-2 text-white [&::-webkit-details-marker]:hidden">
+              <span className="text-[12px] font-extrabold">Join Africa's Betting Giant</span>
+              <ChevronDown size={15} className="shrink-0 text-blue-100 transition-transform group-open:rotate-180"/>
             </summary>
-            <div className="grid grid-cols-1 gap-2.5 bg-slate-50 p-3 sm:grid-cols-3 sm:p-4">
+            <div className="divide-y divide-slate-100 bg-white px-3">
               {[
-                {title:'15% Casino Cashback',desc:'Get more from your eligible casino play.',icon:<Wallet size={20}/>,detail:'Explore the DailyBet casino cashback offer. Eligibility, qualifying games and terms will be published with the approved promotion.'},
-                {title:'1250% Win Bonus',desc:'A bigger welcome to your betting journey.',icon:<Sparkles size={20}/>,detail:'Discover the DailyBet welcome bonus. Bonus eligibility, qualifying deposits, wagering requirements and terms will be published with the approved promotion.'},
-                {title:'Biggest Aviator Max Win',desc:'Take your crash-game excitement higher.',icon:<Zap size={20}/>,detail:'Explore Aviator and its maximum-win feature. Game availability and provider terms will be shown when the approved game provider is connected.'}
-              ].map((promo,i)=><article key={promo.title} className="overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm">
-                <div className="flex items-center gap-3 bg-gradient-to-r from-[#0d3c87] via-[#1769e0] to-[#3688f5] p-3.5 text-white">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/20 bg-white/15 shadow-inner">{promo.icon}</span>
-                  <h2 className="text-[12px] font-black leading-4 sm:text-[13px]">{promo.title}</h2>
-                </div>
-                <div className="p-3"><p className="text-[10px] leading-4 text-slate-600">{promo.desc}</p><button onClick={()=>setNotice(promo.detail)} className="mt-3 inline-flex items-center gap-1 text-[10px] font-black text-[#1769e0] hover:underline">Read more <ArrowDown size={12} className="-rotate-90"/></button></div>
-              </article>)}
+                {title:'15% Casino Cashback',detail:'Explore the DailyBet casino cashback offer. Eligibility, qualifying games and terms will be published with the approved promotion.'},
+                {title:'1250% Win Bonus',detail:'Discover the DailyBet welcome bonus. Bonus eligibility, qualifying deposits, wagering requirements and terms will be published with the approved promotion.'},
+                {title:'Biggest Aviator Max Win',detail:'Explore Aviator and its maximum-win feature. Game availability and provider terms will be shown when the approved game provider is connected.'}
+              ].map(promo=><div key={promo.title} className="flex min-h-[36px] items-center justify-between gap-3 py-1.5">
+                <span className="text-[11px] font-semibold text-slate-700">{promo.title}</span>
+                <button onClick={()=>setNotice(promo.detail)} className="shrink-0 text-[10px] font-bold text-[#1769e0] hover:underline">Read More</button>
+              </div>)}
             </div>
           </details>
 
