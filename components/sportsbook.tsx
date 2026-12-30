@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, ArrowDown, ArrowUp, Award, ChevronDown, CircleHelp, Globe, Clock3, Dices, Flame, Gamepad2, Home, Menu, Search, ShieldCheck, Smartphone, Share2, Sparkles, MessageCircle, Link2, Facebook, Copy, Check, Ticket, Trophy, Wallet, X, Zap, UserRound, Moon, Sun } from 'lucide-react';
+import { Activity, ArrowDown, ArrowUp, Award, ChevronDown, CircleHelp, Globe, Clock3, Dices, Flame, Gamepad2, Home, Menu, Search, ShieldCheck, Smartphone, Share2, Sparkles, MessageCircle, Link2, Facebook, Copy, Check, Ticket, Trophy, Wallet, X, Zap, UserRound, Moon, Sun, Handshake, Calculator, Plane } from 'lucide-react';
 
 type Sport = 'Football' | 'Basketball' | 'eFootball' | 'Tennis';
 type Match = { id: string; sport: Sport; league: string; region: string; start: string; live: boolean; home: string; away: string; odds: [string, string, string] };
@@ -424,12 +424,15 @@ export default function Sportsbook() {
             </summary>
             <div className="divide-y divide-slate-100 bg-white px-3">
               {[
-                {title:'15% Casino Cashback',detail:'Explore the DailyBet casino cashback offer. Eligibility, qualifying games and terms will be published with the approved promotion.'},
-                {title:'1250% Win Bonus',detail:'Discover the DailyBet welcome bonus. Bonus eligibility, qualifying deposits, wagering requirements and terms will be published with the approved promotion.'},
-                {title:'Biggest Aviator Max Win',detail:'Explore Aviator and its maximum-win feature. Game availability and provider terms will be shown when the approved game provider is connected.'}
-              ].map(promo=><div key={promo.title} className="grid min-h-[36px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2">
-                <span className="text-[11px] font-semibold text-slate-700">{promo.title}</span>
-                <button onClick={()=>setNotice(promo.detail)} className="shrink-0 justify-self-end whitespace-nowrap text-right text-[10px] font-bold text-[#1769e0]">Read More</button>
+                {title:'15% Casino Cashback',icon:Handshake,detail:'Explore the DailyBet casino cashback offer. Eligibility, qualifying games and terms will be published with the approved promotion.'},
+                {title:'1250% Win Bonus',icon:Calculator,detail:'Discover the DailyBet welcome bonus. Bonus eligibility, qualifying deposits, wagering requirements and terms will be published with the approved promotion.'},
+                {title:'Biggest Aviator Max Win',icon:Plane,detail:'Explore Aviator and its maximum-win feature. Game availability and provider terms will be shown when the approved game provider is connected.'}
+              ].map(promo=><div key={promo.title} className="flex min-h-[52px] items-start gap-3 py-2.5">
+                <promo.icon size={23} strokeWidth={1.8} className="mt-0.5 shrink-0 text-[#1769e0]"/>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-semibold leading-4 text-slate-700">{promo.title}</div>
+                  <button onClick={()=>setNotice(promo.detail)} className="mt-1 block text-[10px] font-bold leading-3 text-[#1769e0]">Read More</button>
+                </div>
               </div>)}
             </div>
           </details>
