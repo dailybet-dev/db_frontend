@@ -444,9 +444,10 @@ export default function Sportsbook() {
                 {name:'Bundesliga',flag:'🇩🇪',sport:'Football',count:'18'},
                 {name:'UEFA Champions League',flag:'🏆',sport:'Football',count:'18'},
                 {name:'UEFA Europa League',flag:'🏆',sport:'Football',count:'18'}
-              ].map(league=><button key={league.name} onClick={()=>{setPageMode('football');setSport(league.sport);setSelectedLeague(league.name);setSelectedCountry('');setFilter('all');setQuery('');}} className="flex min-h-[52px] w-[112px] shrink-0 snap-start items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-2 text-left">
-                <span className="shrink-0 text-[17px]"><FlagBadge flag={league.flag}/></span>
-                <span className="min-w-0"><span className="block text-[9px] font-bold leading-3 text-slate-800">{league.name}</span><span className="mt-0.5 block text-[9px] font-semibold text-slate-500">{league.count}</span></span>
+              ].map(league=><button key={league.name} onClick={()=>{setPageMode('football');setSport(league.sport);setSelectedLeague(league.name);setSelectedCountry('');setFilter('all');setQuery('');}} className="flex h-[40px] w-auto max-w-[190px] shrink-0 snap-start items-center gap-2 rounded-full border border-slate-200 bg-white px-2.5 text-left">
+                <span className="shrink-0 text-[17px] leading-none"><FlagBadge flag={league.flag}/></span>
+                <span className="min-w-0 flex-1 truncate whitespace-nowrap text-[10px] font-bold leading-none text-slate-800">{league.name}</span>
+                <span className="grid h-[22px] min-w-[22px] shrink-0 place-items-center rounded-full bg-[#fff0c2] px-1.5 text-[9px] font-extrabold leading-none tabular-nums text-[#8a5a00]">{league.count}</span>
               </button>)}
             </div>
           </section>
