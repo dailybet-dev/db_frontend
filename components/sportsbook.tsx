@@ -507,7 +507,8 @@ export default function Sportsbook() {
     {showBackToTop && <button onClick={()=>{mainRef.current?.scrollTo({top:0,behavior:"smooth"});window.scrollTo({top:0,behavior:"smooth"});}} className="fixed bottom-24 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#173a78] bg-[#071b49] px-4 py-3 text-xs font-extrabold text-white shadow-[0_8px_24px_rgba(7,27,73,.3)] transition hover:border-[#2d7df0] hover:bg-[#103e8d] lg:bottom-6" aria-label="Back to top"><ArrowDown size={14} className="rotate-180"/>Back to top</button>}
     {slipOpen&&<div className="fixed inset-0 z-[90] lg:hidden" role="dialog" aria-modal="true" aria-label="Betslip">
       <button aria-label="Close betslip" onClick={()=>setSlipOpen(false)} className="absolute inset-0 h-full w-full bg-[#071b49]/65 backdrop-blur-[2px]"/>
-      <section className="absolute inset-0 flex h-[100dvh] w-full flex-col overflow-hidden bg-slate-50 text-slate-900 shadow-2xl transition-transform duration-300 ease-out">
+      <section className="absolute inset-0 flex h-[100dvh] w-full flex-col overflow-hidden bg-slate-50 text-slate-900 shadow-2xl" style={{animation:'dailybet-slide-in 280ms cubic-bezier(0.22,1,0.36,1) both'}}>
+        <style>{'@keyframes dailybet-slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }'}</style>
         <header className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-[#071b49] px-4 py-3.5 text-white">
           <div className="flex items-center gap-2.5"><Ticket size={19}/><div><h2 className="text-sm font-black">Betslip</h2><p className="text-[10px] text-blue-100/70">{picks.length} {picks.length===1?'selection':'selections'}</p></div></div>
           <button onClick={()=>setSlipOpen(false)} aria-label="Close betslip" className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"><X size={20}/></button>
