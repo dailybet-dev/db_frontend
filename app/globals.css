@@ -1,7 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800;900&display=swap');
 @import 'tailwindcss';
 
 :root{--navy:#071b49;--blue:#1769e0;--blue-dark:#0d54bd;--ink:#17233c;--muted:#738096;--line:#e4e9f1;--page:#f2f4f8;--panel:#fff;--positive:#16804a;--danger:#d74747}
-*{box-sizing:border-box}html{background:var(--page);scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:Roboto,Arial,Helvetica,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #82b5ff;outline-offset:2px}::selection{background:#cfe0ff;color:var(--navy)}
+*{box-sizing:border-box;font-family:inherit}html{background:var(--page);scroll-behavior:smooth;font-family:'Roboto',Arial,Helvetica,sans-serif;font-size:14px}body{margin:0;background:var(--page);color:var(--ink);font-family:'Roboto',Arial,Helvetica,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #82b5ff;outline-offset:2px}::selection{background:#cfe0ff;color:var(--navy)}
 
 .dailybet-loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;min-height:100svh;overflow:hidden;background:var(--navy);color:#fff}
 .dailybet-loader__content{display:flex;flex-direction:column;align-items:center;width:min(82vw,320px);text-align:center;animation:dailybet-loader-enter .45s ease-out both}
