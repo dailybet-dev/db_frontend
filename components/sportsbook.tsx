@@ -417,7 +417,7 @@ export default function Sportsbook() {
           <div className="flex items-start gap-2 rounded-lg border border-blue-100 bg-blue-50/70 p-3 text-[10px] leading-4 text-slate-500"><ShieldCheck size={15} className="mt-0.5 shrink-0 text-[#1769e0]"/><p><b className="text-slate-700">Casino catalogue preview.</b> Game cards and categories are design placeholders. Real games, artwork, availability and launch links will be supplied by the approved casino sportsbook APIs. 18+ only. Play responsibly.</p></div>
         </div> : pageMode==='home' ? <div className="dailybet-home space-y-4 pb-4">
           <details open className="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-            <summary className="relative flex min-h-[76px] cursor-pointer list-none items-center justify-between gap-3 overflow-hidden bg-[#1769e0] px-3 py-3 text-white [&::-webkit-details-marker]:hidden">
+            <summary className="relative flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 overflow-hidden bg-[#1769e0] px-3 py-2 text-white [&::-webkit-details-marker]:hidden">
               <span className="pointer-events-none absolute inset-0 opacity-30" style={{backgroundImage:"repeating-linear-gradient(165deg,transparent 0px,transparent 13px,rgba(255,255,255,.16) 14px,transparent 20px),linear-gradient(110deg,rgba(7,27,73,.35),transparent 65%)"}}/>
               <span className="relative text-[14px] font-extrabold">Join Africa's Betting Giant</span>
               <ChevronDown size={17} className="relative shrink-0 text-white transition-transform group-open:rotate-180"/>
