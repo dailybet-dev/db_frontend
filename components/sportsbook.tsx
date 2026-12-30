@@ -427,9 +427,9 @@ export default function Sportsbook() {
                 {title:'15% Casino Cashback',detail:'Explore the DailyBet casino cashback offer. Eligibility, qualifying games and terms will be published with the approved promotion.'},
                 {title:'1250% Win Bonus',detail:'Discover the DailyBet welcome bonus. Bonus eligibility, qualifying deposits, wagering requirements and terms will be published with the approved promotion.'},
                 {title:'Biggest Aviator Max Win',detail:'Explore Aviator and its maximum-win feature. Game availability and provider terms will be shown when the approved game provider is connected.'}
-              ].map(promo=><div key={promo.title} className="flex min-h-[36px] items-center justify-between gap-3 py-2">
+              ].map(promo=><div key={promo.title} className="grid min-h-[36px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2">
                 <span className="text-[11px] font-semibold text-slate-700">{promo.title}</span>
-                <button onClick={()=>setNotice(promo.detail)} className="shrink-0 text-[10px] font-bold text-[#1769e0]">Read More</button>
+                <button onClick={()=>setNotice(promo.detail)} className="shrink-0 justify-self-end whitespace-nowrap text-right text-[10px] font-bold text-[#1769e0]">Read More</button>
               </div>)}
             </div>
           </details>
