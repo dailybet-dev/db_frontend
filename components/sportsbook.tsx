@@ -507,8 +507,7 @@ export default function Sportsbook() {
     <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden">
       <section aria-live="polite" className="border-t border-blue-300/20 bg-[#0b2458] px-3 pb-2 pt-2 text-white shadow-[0_-6px_24px_rgba(7,27,73,.25)]">
         <div className="flex items-center justify-between gap-3">
-          {picks.length===0 ? <p className="text-[11px] font-extrabold leading-4">Add legs for up to a 125% Win Bonus</p> : <div className="grid min-w-0 flex-1 grid-cols-2 gap-3 text-[10px] leading-4"><p className="min-w-0"><span className="block text-blue-100/75">Odds:</span><strong className="text-[12px] font-black tabular-nums">{combined.toFixed(2)}</strong></p><p className="min-w-0"><span className="block text-blue-100/75">Win Bonus:</span><strong className="text-[12px] font-black tabular-nums">UGX {winBonusAmount.toFixed(2)}</strong></p></div>}
-          {picks.length>0 && <button onClick={()=>setSlipOpen(true)} className="shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-extrabold text-blue-100">View slip ({picks.length})</button>}
+          {picks.length===0 ? <p className="text-[11px] font-extrabold leading-4">Add legs for up to a 125% Win Bonus</p> : <div className="grid min-w-0 flex-1 grid-cols-2 gap-3 text-[10px] leading-4"><p className="min-w-0"><span className="block text-blue-100/75">Odds:</span><strong className="text-[12px] font-black tabular-nums">{combined.toFixed(2)}</strong></p><p className="min-w-0"><span className="block text-blue-100/75">Win Bonus:</span><strong className="text-[12px] font-black tabular-nums">UGX {winBonusAmount.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></p></div>}
         </div>
       </section>
       <nav aria-label="Mobile navigation" className="flex justify-around border-t border-white/10 bg-[#071b49]/95 px-1 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_28px_rgba(7,27,73,.32)] backdrop-blur-xl">
